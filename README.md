@@ -1,2 +1,3 @@
-# xylabai
-XYLab official site — xylabai.com
+# XYLab
+
+Official site of XYLab — https://xylabai.com
