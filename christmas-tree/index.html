@@ -5,6 +5,19 @@
 <meta name="theme-color" content="#f6eee2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merry Christmas</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XYLab">
+<meta property="og:title" content="Merry Christmas · XYLab">
+<meta property="og:description" content="A Christmas tree from XYLab. Tap an ornament to open a blessing.">
+<meta property="og:url" content="https://xylabai.com/christmas-tree/">
+<meta property="og:image" content="https://xylabai.com/christmas-tree/christmas-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merry Christmas · XYLab">
+<meta name="twitter:description" content="A Christmas tree from XYLab. Tap an ornament to open a blessing.">
+<meta name="twitter:image" content="https://xylabai.com/christmas-tree/christmas-og.jpg">
+
 <meta name="description" content="A gesture-controlled particle Christmas tree.">
 <style>
 /*
@@ -104,6 +117,10 @@ button:focus-visible,label:focus-within{outline:2px solid var(--rose);outline-of
   .letter{padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 128px)}
 }
 @media(prefers-reduced-motion:reduce){.toast,.cursor{transition:none}.env,.flap,.paper,.go{animation:none}.flap{transform:rotateX(180deg)}.paper{transform:translateY(-62px)}}
+.xylab-mark{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:7px;text-decoration:none;opacity:.88;transition:opacity .2s}
+.xylab-mark:hover{opacity:1}
+.xylab-mark img{height:34px;width:auto;display:block;filter:drop-shadow(0 1px 6px rgba(60,35,20,.45))}
+.xylab-mark span{font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.04em;color:#fdf8f1;text-shadow:0 1px 8px rgba(60,35,20,.55)}
 </style>
 </head>
 <body>
@@ -209,5 +226,6 @@ button:focus-visible,label:focus-within{outline:2px solid var(--rose);outline-of
 <script src="beauty.js?v=20261213d"></script>
 <script src="music.js?v=20261213d"></script>
 <script src="app.js?v=20261213d"></script>
+<a class="xylab-mark" href="https://xylabai.com/" target="_blank" rel="noopener" aria-label="XYLab"><img src="xylab-logo.png" alt=""><span>XYLab</span></a>
 </body>
 </html>
