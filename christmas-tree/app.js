@@ -13,7 +13,7 @@ const T = {
     sub: '张开手，送你一颗圣诞树🎄和一片星河', cam: '开启手势', camOn: '关闭手势', scatter: '散开', gather: '聚拢',
     color: '换颜色', photos: '我的照片', share: '分享', pickColor: '圣诞树颜色',
     photoNote: '照片只保存在你这台设备的浏览器里，不会上传', addPhotos: '添加照片', clearPhotos: '换回祝福卡片',
-    copyHint: '复制这个链接发给朋友', copy: '复制',
+    copyHint: '复制这个链接发给朋友', copy: '复制链接', shareManual: '没能自动复制。请长按链接，选「复制」，再粘贴到微信或其他聊天。', sharePaste: '链接已复制。打开微信或其他聊天，粘贴发送即可。', shareCancel: '未发送。也可以点「复制链接」，再粘贴到聊天里。',
     gOpen: '张开手掌', gOpenD: '炸成星河', gFist: '握拳', gFistD: '聚回圣诞树',
     gPeace: '比耶', gPeaceD: '换颜色', gPinch: '捏合拇指和食指', gPinchD: '抓起照片', gRelease: '松开手指', gReleaseD: '放回照片',
     fallback: '没有摄像头也能玩：点信封打开 · 点空白处 放礼花和圣诞老人 · 点礼物盒 拆礼物 · 空格或双击 散开/聚拢 · 点照片 放大 · 拖动 旋转',
@@ -37,7 +37,7 @@ const T = {
     sub: 'Open your hand for a Christmas tree 🎄 and a sky full of stars', cam: 'Gestures', camOn: 'Stop gestures', scatter: 'Scatter', gather: 'Gather',
     color: 'Colour', photos: 'My photos', share: 'Share', pickColor: 'Tree colour',
     photoNote: 'Photos stay in this browser on your device. Nothing is uploaded.', addPhotos: 'Add photos', clearPhotos: 'Back to wish cards',
-    copyHint: 'Copy this link and send it to a friend', copy: 'Copy',
+    copyHint: 'Copy this link and send it to a friend', copy: 'Copy link', shareManual: 'Could not copy automatically. Press and hold the link to copy it, then paste it into your chat.', sharePaste: 'Link copied. Paste it into a chat to send it.', shareCancel: 'Not sent. You can also copy the link and paste it into a chat.',
     gOpen: 'Open palm', gOpenD: 'burst into a galaxy', gFist: 'Fist', gFistD: 'rebuild the tree',
     gPeace: 'Peace sign', gPeaceD: 'next colour', gPinch: 'Pinch thumb and index', gPinchD: 'grab a photo', gRelease: 'Release', gReleaseD: 'put it back',
     fallback: 'No camera? Tap the letter to open · tap empty space for fireworks and Santa · tap a present to open it · Space or double-click to scatter/gather · click a photo to enlarge · drag to rotate',
@@ -3183,23 +3183,65 @@ const shareLink = () => {
   if (from) u.searchParams.set('from', from);
   return u.href;
 };
-const syncShare = () => { $('#shareUrl').value = shareLink(); };
+const shareStatus = document.createElement('p');
+shareStatus.className = 'note';
+shareStatus.setAttribute('role', 'status');
+$('#shareSheet').append(shareStatus);
+const syncShare = () => {
+  $('#shareUrl').value = shareLink();
+  shareStatus.textContent = '';
+};
+const deviceShareAvailable = () => typeof navigator.share === 'function' &&
+  !/MicroMessenger|\bQQ\//i.test(navigator.userAgent);
 $('#share').addEventListener('click', () => {
   const show = $('#shareSheet').hidden; closeSheets();
   if (!show) return;
   if (!$('#shareFrom').value) $('#shareFrom').value = store.get('xtree.from') || fromName || '';
-  $('#shareSend').hidden = !navigator.share;
+  $('#shareSend').hidden = !deviceShareAvailable();
   syncShare(); $('#shareSheet').hidden = false;
 });
 $('#shareTo').addEventListener('input', syncShare);
 $('#shareFrom').addEventListener('input', () => { store.set('xtree.from', clipName($('#shareFrom').value)); syncShare(); });
-$('#shareSend').addEventListener('click', () => { navigator.share({ title: 'Merry Christmas', text: t('shareText'), url: shareLink() }).catch(() => {}); });
-$('#copyUrl').addEventListener('click', () => {
-  const inp = $('#shareUrl'); inp.select();
-  const done = () => toast(t('copied'));
-  if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(done, () => { try { document.execCommand('copy'); done(); } catch (e) {} });
-  else { try { document.execCommand('copy'); done(); } catch (e) {} }
+
+const copyShareLink = async () => {
+  syncShare();
+  const inp = $('#shareUrl');
+  const url = inp.value;
+  let copied = false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    }
+  } catch (_) {}
+  if (!copied && inp.value === url) {
+    inp.focus();
+    inp.select();
+    inp.setSelectionRange(0, url.length);
+    try { copied = document.execCommand('copy'); } catch (_) {}
+  }
+  if (inp.value === url) shareStatus.textContent = t(copied ? 'sharePaste' : 'shareManual');
+};
+$('#shareSend').addEventListener('click', async () => {
+  syncShare();
+  const data = { url: $('#shareUrl').value };
+  try {
+    if (deviceShareAvailable() && (!navigator.canShare || navigator.canShare(data))) {
+      const pending = navigator.share(data);
+      if (pending && typeof pending.then === 'function') {
+        await pending;
+        return;
+      }
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      shareStatus.textContent = t('shareCancel');
+      return;
+    }
+  }
+  await copyShareLink();
 });
+$('#copyUrl').addEventListener('click', copyShareLink);
 
 /* ---------- go ---------- */
 applyLang();
