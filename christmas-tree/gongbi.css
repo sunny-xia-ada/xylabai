@@ -94,3 +94,12 @@ body.clean .tools{opacity:0;visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+@font-face{font-family:"Tree Kai";src:url(fonts/tree-kai-1217.woff) format("woff");font-display:swap}
+.gesture-entry{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 32px);right:max(12px,env(safe-area-inset-right));z-index:5;min-height:44px;padding:5px 10px;background:#442b22bd;color:#fff1d1;border:1px solid #e3c08a85;border-radius:4px;font:13px var(--song)}
+.gesture-entry.on{background:#8e3227}
+.gesture-entry:disabled{opacity:.65;cursor:wait}
+body.clean :is(.xylab-mark,.gesture-entry){visibility:hidden}
+:lang(en) #toggle{white-space:normal;max-width:60px;line-height:1.15}
+:lang(zh) #toggle{letter-spacing:0}
+#shareSheet .note{margin:.55em 0}

@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;background:#85654f;color:var(--ink);font:15px/1.5
 .names label{flex:1;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .names input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fffaf3;color:var(--ink)}
 </style>
-<link rel="stylesheet" href="gongbi.css?v=1214a">
+<link rel="stylesheet" href="gongbi.css?v=1217-client1">
 <style>
 #scores{grid-column:1/-1;border-top:1px solid var(--line);margin-top:7px;padding-top:9px;display:grid;gap:5px}
 #scores h3{font-size:13px;text-align:center;letter-spacing:.18em;color:#835634;margin:0 0 2px}
@@ -81,9 +81,9 @@ html,body{margin:0;height:100%;background:#85654f;color:var(--ink);font:15px/1.5
 #scores small{font-size:12px;text-align:right;opacity:.86}
 #scores button.on{background:#8e2b20;color:#fff0cd;box-shadow:inset 0 0 0 2px #8e2b20,inset 0 0 0 3px #d9a777}
 #scores button:hover{color:var(--panel)}
-.xylab-mark{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:7px;text-decoration:none;opacity:.88;transition:opacity .2s}
+.xylab-mark{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:5;display:flex;align-items:center;gap:6px;text-decoration:none;opacity:.88;transition:opacity .2s}
 .xylab-mark:hover{opacity:1}
-.xylab-mark img{height:34px;width:auto;display:block;filter:drop-shadow(0 1px 6px rgba(60,35,20,.45))}
+.xylab-mark img{height:25px;width:auto;display:block;filter:drop-shadow(0 1px 6px rgba(60,35,20,.45))}
 .xylab-mark span{font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.04em;color:#fdf8f1;text-shadow:0 1px 8px rgba(60,35,20,.55)}
 </style>
 </head>
@@ -95,14 +95,14 @@ html,body{margin:0;height:100%;background:#85654f;color:var(--ink);font:15px/1.5
 
 <nav class="tools" aria-label="圣诞树">
   <button id="mailBtn" type="button" data-i18n="read">贺笺</button>
-  <button id="toggle" type="button" data-i18n="scatter">散开</button>
+  <button id="toggle" type="button" data-i18n="scatter">玩卡片</button>
   <button id="colorBtn" type="button" aria-expanded="false" data-i18n="color">换色</button>
   <button id="musicBtn" type="button" aria-pressed="false" data-i18n="music">开音乐</button>
   <button id="share" type="button" data-i18n="share">分享</button>
   <button id="moreBtn" type="button" aria-controls="more" aria-expanded="false" data-i18n="more">更多</button>
 </nav>
+<button id="cam" class="gesture-entry" type="button" data-i18n="cam">开启手势</button>
 <section class="sheet" id="more" hidden>
-  <button id="cam" type="button" data-i18n="cam">开启手势</button>
   <button id="photoBtn" type="button" aria-expanded="false" data-i18n="photos">我的照片</button>
   <button id="recBtn" type="button" aria-expanded="false" data-i18n="rec">录视频</button>
   <button id="bloom" type="button" data-i18n="fire">放礼花</button>
@@ -124,9 +124,9 @@ html,body{margin:0;height:100%;background:#85654f;color:var(--ink);font:15px/1.5
 </section>
 
 <section class="sheet" id="photoSheet" hidden>
-  <h3 data-i18n="photoNote">照片只保存在你这台设备的浏览器里，不会上传</h3>
+  <h3 data-i18n="photoNote">照片仅在本机显示，不会随链接发给朋友。</h3>
   <div class="row">
-    <label><span data-i18n="addPhotos">添加照片</span><input id="file" class="sr" type="file" accept="image/*" multiple></label>
+    <label><span data-i18n="addPhotos">选择照片</span><input id="file" class="sr" type="file" accept="image/*" multiple></label>
     <button id="clearPhotos" type="button" data-i18n="clearPhotos">换回祝福卡片</button>
   </div>
 </section>
@@ -159,7 +159,8 @@ html,body{margin:0;height:100%;background:#85654f;color:var(--ink);font:15px/1.5
     <label><span data-i18n="shareTo">收信人的名字</span><input id="shareTo" maxlength="20" autocomplete="off"></label>
     <label><span data-i18n="shareFrom">你的名字</span><input id="shareFrom" maxlength="20" autocomplete="off"></label>
   </div>
-  <div class="linkbox"><input id="shareUrl" readonly aria-label="link"><button id="copyUrl" type="button" data-i18n="copy">复制</button></div>
+  <div class="linkbox"><p class="note" data-i18n="photoShareNote">链接不含照片。想分享照片效果，可以录制「只录圣诞树」视频再发送。</p>
+    <input id="shareUrl" readonly aria-label="link"><button id="copyUrl" type="button" data-i18n="copy">复制</button></div>
   <div class="row" style="margin-top:8px"><button id="shareSend" type="button" data-i18n="shareSend" hidden>发给朋友</button></div>
 </section>
 
@@ -197,8 +198,8 @@ html,body{margin:0;height:100%;background:#85654f;color:var(--ink);font:15px/1.5
 <script src="music.js?v=20261213d"></script>
 <script src="winter-music.js?v=1214d"></script>
 <script src="fawn.js?v=1214d"></script>
-<script src="gongbi.js?v=1215-credit-top"></script>
-<script src="app.js?v=1215-video-save1"></script>
+<script src="gongbi.js?v=1217-client1"></script>
+<script src="app.js?v=1217-client1"></script>
 </body>
 </html>
 

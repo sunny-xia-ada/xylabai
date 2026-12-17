@@ -358,8 +358,8 @@
     }
     function foreground(k,show,state) {
       const size=min(.35*h,w*.433), span=min(w,1.14*h);
-      const dx=w*.5+span*.349+pan*size*.032, gx=w*.5-span*.234+pan*span*.016;
-      const width=min(.6*w,.382*h);
+      const dx=w*.5+span*.349+pan*size*.032, gx=w*.5-span*.285+pan*span*.016;
+      const width=min(.46*w,.32*h);
       const ground=floorY-h*(.035-elevation*.008);
       const alpha=(1-k*.76)*show;
       for(const [x,y,r] of [[gx,ground-.026*h,width*.59],[dx,ground,size*.39]]) {
@@ -543,13 +543,13 @@ window.Gongbi.controls=function({T,closeSheets,openGift,intro,release,fireworks,
   const byId=id=>document.getElementById(id);
   Object.assign(T.zh,{
     scoreLabel:'配乐',snowSong:'松间听雪 · 平安夜',snowVoice:'古琴与箫',candleSong:'灯影 · 圣诞树',candleVoice:'钢琴与弦乐',bellSong:'铃儿响叮当',bellVoice:'八音盒',
-    read:'贺笺',color:'换色',more:'更多',fire:'放礼花',sleigh:'唤雪橇',view:'只看画',help:'玩法',
+    read:'贺笺',scatter:'玩卡片',gather:'回到松树',color:'换色',more:'更多',photoNote:'照片仅在本机显示，不会随链接发给朋友。',addPhotos:'选择照片',photoShareNote:'链接不含照片。想分享照片效果，可以录制「只录圣诞树」视频再发送。',modelFail:'手势没加载成功，可以点「玩卡片」继续，无需摄像头。',camFail:'摄像头没打开。你仍可点「玩卡片」继续玩。',fire:'放礼花',sleigh:'唤雪橇',view:'只看画',help:'玩法',
     letter:'谨以此画，献给世界各地的华人。\n愿灯火常明，愿平安相伴。\n\nA holiday wish for Chinese communities around the world.\nWe stand with all Chinese Americans.',letterGo:'点亮松枝',
     fallback:'轻点前面的小鹿，它会起身散步。后面两只鹿在原地歇息，点它们会抬头望你。轻触挂饰看祝福，点一下收起。拖动松树旋转，双击空白处散开或聚拢。轻点空白处放礼花、唤雪橇，点雪橇落下的礼盒拆礼物。'
   });
   Object.assign(T.en,{
     scoreLabel:'Music',snowSong:'Silent Night',snowVoice:'Guqin & xiao',candleSong:'O Christmas Tree',candleVoice:'Piano & strings',bellSong:'Jingle Bells',bellVoice:'Music box',
-    read:'Letter',scatter:'Scatter',gather:'Gather',color:'Tint',more:'More',fire:'Fireworks',sleigh:'Sleigh',
+    read:'Letter',scatter:'Play cards',gather:'Back to tree',photoNote:'Photos only appear on this device and are not included in the share link.',addPhotos:'Choose photos',photoShareNote:'The link does not include photos. To share the photo effect, record a tree-only video and send it.',modelFail:'Gestures could not load. Tap Play cards to keep playing without a camera.',camFail:'The camera did not start. You can still tap Play cards.',color:'Tint',more:'More',fire:'Fireworks',sleigh:'Sleigh',
     music:'Music',musicOn:'Mute',view:'Hide controls',help:'How to play',
     letter:'A holiday wish for Chinese communities around the world.\nMay light and peace be with you.\n\nWe stand with all Chinese Americans.',letterGo:'Light the pine',
     fallback:'Tap the fawn to start its walk. The two adults rest in place. Tap either one to catch its eye. Tap an ornament to read a wish. Tap again to close. Drag to rotate or double-tap the background to scatter and gather. Tap an empty spot for fireworks or a sleigh, then open the gifts it drops.'
@@ -562,13 +562,13 @@ window.Gongbi.controls=function({T,closeSheets,openGift,intro,release,fireworks,
   }
   function clean(on) {
     document.body.classList.toggle('clean',on);
-    tools.inert=on;
+    tools.inert=on;byId('cam').inert=on;
   }
   function shut() {
     if(letter.hidden)return;
     if(!intro.opened)openGift();
     else letter.hidden=true;
-    tools.inert=false;
+    tools.inert=false;byId('cam').inert=false;
   }
   if(!intro.opened){
     letter.hidden=false;
@@ -583,7 +583,7 @@ window.Gongbi.controls=function({T,closeSheets,openGift,intro,release,fireworks,
   letter.addEventListener('click',shut);
   byId('mailBtn').addEventListener('click',()=>{
     release();closeSheets();
-    letter.classList.remove('out');letter.hidden=false;tools.inert=true;
+    letter.classList.remove('out');letter.hidden=false;tools.inert=true;byId('cam').inert=true;
     byId('unfold').focus();
   });
   btn.addEventListener('click',()=>{closeSheets();menus(more.hidden)});

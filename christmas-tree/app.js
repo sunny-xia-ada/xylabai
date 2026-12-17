@@ -1617,6 +1617,68 @@ const WISHES = {
     'Smile, good news is on its way', 'You make someone\'s day', 'Your wishes will come true', 'Never forget how lovely you are', 'Being you is enough',
     'Shine again next year', 'Thank you for being you', 'This year\'s gift: love yourself more', 'Every step was worth it', 'Peace, joy and all the best'],
 };
+const SILK_WISHES = [
+  [
+    "按时吃饭，好好睡觉，身体健康永远是最大的底气！",
+    "Eat on time, sleep well—good health is always your greatest strength!"
+  ],
+  [
+    "心中有光，脚下有路，把每一天都过得热气腾腾。",
+    "Carry light in your heart and find your path; live every day with warmth and zest."
+  ],
+  [
+    "看清现实依然热爱，记得多笑一笑，好运都在路上！",
+    "See reality clearly yet keep loving; smile more—good luck is on its way!"
+  ],
+  [
+    "山海虽远，同心则近。无论身在何处，永远有人在远方牵挂你。",
+    "Separated by seas, united in heart. Wherever you are, someone afar always cares for you."
+  ],
+  [
+    "生活或许偶尔忙碌，别忘了给自己留一点阳光、松弛和勇气。",
+    "Life gets busy, so don't forget to leave yourself some sunshine, ease, and courage."
+  ],
+  [
+    "不卑不亢，眼中有光，你比自己想象得更有力量！",
+    "Neither humble nor arrogant, with light in your eyes—you are stronger than you think!"
+  ],
+  [
+    "天冷记得添衣，天热记得防晒，平安顺遂就是最大的幸福。",
+    "Dress warm when it's cold, stay cool in the heat—peace and safety are the greatest joy."
+  ],
+  [
+    "保持清醒，也保持天真，愿你永远有直面风雨的骨气。",
+    "Stay clear-headed yet keep your wonder; may you always have the backbone to face any storm."
+  ],
+  [
+    "遇到小烦恼别纠结，深呼吸，把阻力都化作向上的阶梯！",
+    "Don't sweat the small stuff—take a deep breath and turn every obstacle into a stepping stone!"
+  ],
+  [
+    "新的一天，能量满格！愿你既有随遇而安的豁达，也有大胆去闯的热爱。",
+    "New day, full energy! May you have both the grace to adapt and the passion to go for it."
+  ],
+  [
+    "世界越是喧嚣，内心越要笃定；照顾好自己和家人，便是最大的赢家。",
+    "The louder the world gets, the calmer we stay; taking good care of yourself and your family is the greatest win."
+  ],
+  [
+    "愿风吹散所有阴霾，愿阳光洒满前路，每天都有小确幸！",
+    "May the wind clear all shadows and sunshine fill your path, bringing little joys every day!"
+  ],
+  [
+    "生而无畏，行而不辍，愿我们都能在时代浪潮中开心且坚定地前行。",
+    "Born fearless, moving without pause—may we all stride happily and steadily through the tides of our time."
+  ],
+  [
+    "祝全球华人朋友们：吃嘛嘛香，身体倍儿棒，钱包鼓鼓，万事胜意！",
+    "Wishing Chinese friends worldwide: great appetite, strong health, full wallets, and all the best!"
+  ],
+  [
+    "全球华人，彼此守望：愿我们永远平安健康，充满勇气，永远向阳！",
+    "Chinese worldwide, standing together: may we always stay safe, healthy, courageous, and hopeful!"
+  ]
+];
 const CARD_BG = [['#fbf3e6', '#f6dfc4', '#a0563f'], ['#fde6ec', '#f6c3d1', '#9c3a5c'], ['#eef3e6', '#cfdfc2', '#4f7350'], ['#fdf1dc', '#f3d79c', '#8a5a1e'],
   ['#f8e9ee', '#ecc9d6', '#7a3d57'], ['#f6efe0', '#e7d6b5', '#5d7a4f'], ['#f2ece6', '#e3d2cb', '#8a4f5c'], ['#fbeee6', '#f2cfc0', '#9a4b3c']];
 function wrapText(g, text, maxW) {
@@ -1649,6 +1711,43 @@ const drawWish = (i) => (g, w) => {
     g.fillStyle='#ab3b29';g.fillRect(w*.76,w*.81,32,32);
     g.font='20px serif';g.textAlign='center';g.textBaseline='middle';
     g.fillStyle='#ffeed4';g.fillText('福',w*.76+16,w*.81+16);
+  }
+  if (silk) {
+    const [zh, en] = SILK_WISHES[i % SILK_WISHES.length];
+    const kai = '"Tree Kai","Kaiti SC","STKaiti","KaiTi",serif';
+    const roman = 'Georgia,"Times New Roman",serif';
+    function fit(value, family, size, maxLines, split) {
+      let lines;
+      for (;;) {
+        g.font = size + 'px ' + family;
+        lines = []; let line = '';
+        for (const part of split(value)) {
+          if (line && g.measureText(line + part).width > w * .78) {
+            if (/^[，。！？：；、]/.test(part)) { line += part; continue; }
+            lines.push(line.trim()); line = '';
+          }
+          line += line ? part : part.trimStart();
+        }
+        if (line.trim()) lines.push(line.trim());
+        if (lines.length <= maxLines || size < w * .039) return {lines, size, family};
+        size *= .92;
+      }
+    }
+    const cn = fit(zh, kai, w * .075, 6, value => [...value]);
+    const eng = fit(en, roman, w * .052, 6, value => value.match(/\S+\s*/g) || []);
+    const gap = w * .092;
+    const total = cn.lines.length * cn.size * 1.34 + eng.lines.length * eng.size * 1.28 + gap;
+    let y = Math.max(w*.06, (w * .84 - total) / 2 + w * .034);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [section, spacing, color] of [[cn,1.34,ink],[eng,1.28,'#694b3b']]) {
+      const h = section.size * spacing;
+      g.font = section.size + 'px ' + section.family; g.fillStyle = color;
+      for (const line of section.lines) { g.fillText(line,w*.5,y+h/2); y += h; }
+      if (section === cn) {
+        g.strokeStyle='#b99465';g.beginPath();g.moveTo(w*.31,y+gap/2);g.lineTo(w*.69,y+gap/2);g.stroke(); y+=gap;
+      }
+    }
+    return;
   }
   const text = WISHES[lang][i % WISHES[lang].length];
   let fs = lang === 'zh' ? w * 0.13 : w * 0.11, lines;
@@ -1688,11 +1787,11 @@ const drawImage = (img) => (g, w) => { // cover-fit
   g.drawImage(img, (w - iw) / 2, (w - ih) / 2, iw, ih);
 };
 
-const CN = 20, cards = [], cardGeo = new THREE.PlaneGeometry(1.2, 1.44);
+const CN = silk ? SILK_WISHES.length : 20, cards = [], cardGeo = new THREE.PlaneGeometry(1.2, 1.44);
 for (let i = 0; i < CN; i++) {
   const m = new THREE.Mesh(cardGeo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
   m.renderOrder = 1;
-  const y = silk ? 2.04 - i * .283 : BASE + 1.0 + (i / (CN - 1)) * (H - 3.2);
+  const y = silk ? 2.04 - i * 5.377 / (CN - 1) : BASE + 1.0 + (i / (CN - 1)) * (H - 3.2);
   const a = silk ? Math.PI / 2 + i * 2.39996 : i * 2.39996;
   const R = coneR(y) * (silk ? .91 : .95);
   const treeP = new THREE.Vector3(Math.cos(a) * R, y, Math.sin(a) * R);
@@ -2274,20 +2373,61 @@ function updateSleigh(dt, time) {
 
 /* colourful presents on the ground; tap or pinch one and a friend pops out */
 const lambTex = drawLamb();
+function paintSilkReveal(kind) {
+  const c = document.createElement('canvas');
+  c.width = 320; c.height = 320;
+  const g = c.getContext('2d');
+  const oval = (x,y,rx,ry,color,a=0) => {g.beginPath();g.ellipse(x,y,rx,ry,a,0,Math.PI*2);g.fillStyle=color;g.fill();};
+  const shape = (data,color,stroke='#6c4b39',width=1.4) => {
+    const p=new Path2D(data);g.fillStyle=color;g.fill(p);g.strokeStyle=stroke;g.lineWidth=width;g.lineJoin='round';g.stroke(p);
+  };
+  const line = (data,color,width=1.4) => {g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.stroke(new Path2D(data));};
+  const halo=g.createRadialGradient(159,149,34,159,149,153);
+  halo.addColorStop(0,'#f7e6c8ec');halo.addColorStop(.78,'#e7c499b3');halo.addColorStop(1,'#e2c19700');
+  g.fillStyle=halo;g.fillRect(0,0,320,320);
+  if (kind===0) {
+    for(let i=0;i<7;i++) {
+      const x=68+i*10;line(`M${x} 252 Q${x-33+i*8} 198 ${x+9} ${130+i*17}`,'#617866',2);
+      oval(x+9,130+i*17,7,3,i%2?'#b58b9b':'#ebc1bd',-.55);
+    }
+    for(const [x,y,a] of [[123,195,0],[212,228,1]]) {
+      const fur=a?'#d6a181':'#f5e7d3', edge=a?'#9c6f58':'#9b7c64';
+      g.save();g.translate(x,y);
+      line('M19 35 Q61 31 54 4',edge,10);line('M19 34 Q61 29 54 4',fur,7);
+      shape('M-24 35 Q-24 13 -12 1 Q-25-12 -20-36 L-8-24 Q3-28 14-23 L25-36 Q29-15 20-8 Q25 5 15 11 Q30 32 38 37 L22 41 L-21 41Z',fur,edge);
+      oval(-8,-14,2,3,'#4e453a',-.1);oval(11,-14,2,3,'#4e453a',-.1);oval(3,-8,3,2,'#b78276');oval(-16,39,8,4,fur);g.restore();
+    }
+    for(const [x,y,k] of [[160,110,1],[218,79,.72]]) {g.save();g.translate(x,y);g.scale(k,k);shape('M0 2 Q-25-29-32-12 Q-31 10-5 9 Q-23 27-10 24 Q0 18 0 6 Q11 24 21 20 Q28 7 6 4 Q27-1 23-15 Q18-25 0 2Z','#e4b9ae','#936d60');line('M0 15 Q0 1 4-4 M2 0 L-2-9 M3-2 L10-10','#7c594c');g.restore();}
+  } else if(kind===1) {
+    oval(160,183,111,63,'#a9b7a59c');
+    for(const [x,y,theta] of [[107,154,-.52],[203,196,2.77],[178,127,.45]]) {g.save();g.translate(x,y);g.rotate(theta);
+      shape('M-32 0 Q-51-19-66-12 L-52 0 -65 14 Q-50 17-32 2 Q-10 20 18 12 Q42 7 40-1 Q37-14 17-15 Q-10-17-32 0Z','#f7dfc0','#9e6b52');
+      shape('M-31 0 Q-27 14-9 15 Q1 8-3-8 Q-13-16-24-9Z','#bc402c','#be573f',.7);
+      shape('M9-15 Q24-17 33-10 Q29 2 13 1 Q4-6 9-15Z','#ba4931','#bf5b44',.7);oval(30,-2,2.1,2.1,'#6c4234');g.restore();}
+    line('M49 175 Q72 167 95 171 M224 159 Q258 165 269 177 M69 213 Q89 225 117 229 M188 239 Q221 236 250 223','#f2e4ce',2);
+  } else {
+    for(const [x,y,theta] of [[83,198,-.35],[222,202,.34]]){g.save();g.translate(x,y);g.rotate(theta);shape('M-30-43L30-43 31 43H-31Z','#a73726','#743325',2);shape('M-30-43H30L23-28Q0-15-23-28Z','#ba4831','#d1a258',1.4);oval(0,2,13,13,'#d6ad62');oval(0,2,10,10,'#b7442c');g.restore();}
+    shape('M130 146 Q125 127 119 110 Q155 99 188 111 Q182 129 175 146 Q216 170 205 213 Q203 244 154 244 Q105 242 102 214 Q96 175 130 146Z','#ac3928','#783e29',2);
+    line('M129 144Q156 152 175 144 M175 145Q204 139 209 159 Q206 176 184 163 M183 149Q197 175 188 195','#d6ab5b',3);
+    oval(154,193,26,26,'#dcb76f');oval(154,193,22,22,'#b13e2a');g.font='27px "Tree Kai",serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f1d79f';g.fillText('福',154,194);
+  }
+  return new THREE.CanvasTexture(c);
+}
+const silkReveals = silk ? [0,1,2].map(paintSilkReveal) : null;
 const POPS = [() => bunnyTex.cheer, () => bearTex.cheer, () => lambTex];
 const gifts = [];
 let giftN = 0;
 function dropGift(x, y, z) {
   const hw = Math.min(3.4, visHalfW(3.4) - 1.6);
   const slots = DREAMY ? [-0.62, 0.62, -0.4, 0.4].map((f) => Math.sign(f) * Math.max(1.2, Math.abs(f) * hw * 1.1)) // keep the trunk in view
-    : [-0.62, 0.62, 0, -0.31, 0.31].map((f) => f * hw * 1.1);
+    : (silk ? [-0.64, -0.32, 0, 0.27] : [-0.62, 0.62, 0, -0.31, 0.31]).map((f) => f * hw * 1.1);
   const used = gifts.filter((g) => !g.open).map((g) => g.tx);
   let tx = slots.find((s) => !used.some((u) => Math.abs(u - s) < 0.5));
   if (tx === undefined) tx = (Math.random() - 0.5) * hw * 2;
   while (gifts.filter((g) => !g.open).length >= 4) { const old = gifts.find((g) => !g.open); old.open = true; old.t = 99; }
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: giftTex[(giftN + 1) % giftTex.length], transparent: true, depthTest: false }));
   sp.center.set(0.5, 0.05); sp.renderOrder = 6; scene.add(sp);
-  const pop = new THREE.Sprite(new THREE.SpriteMaterial({ map: POPS[giftN % POPS.length](), transparent: true, depthTest: false }));
+  const pop = new THREE.Sprite(new THREE.SpriteMaterial({ map: silkReveals ? silkReveals[giftN % silkReveals.length] : POPS[giftN % POPS.length](), transparent: true, depthTest: false }));
   pop.center.set(0.5, 0.04); pop.renderOrder = 6; pop.visible = false; scene.add(pop);
   giftN++;
   gifts.push({ sp, pop, x, y, z, tx, ty: BASE + 0.05, tz: 3.4, vy: 0, landed: false, open: false, t: 0, sc: 1.35 + Math.random() * 0.2 });
@@ -2503,6 +2643,12 @@ const D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 async function startHands() {
   if (hand.active) return stopHands();
+  if (hand.starting) return;
+  hand.starting = true;
+  $('#cam').disabled = true;
+  try { await enableHands(); } finally { hand.starting = false; $('#cam').disabled = false; }
+}
+async function enableHands() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(t('camBlocked')); return; }
   status(t('starting'));
   try {
@@ -2524,7 +2670,8 @@ async function startHands() {
       const files = await vision.FilesetResolver.forVisionTasks(base + 'mediapipe/wasm');
       stage = 'model';
       const opts = (delegate) => ({ baseOptions: { modelAssetPath: base + 'hand_landmarker.task', delegate }, runningMode: 'VIDEO', numHands: 1, minHandDetectionConfidence: 0.6, minTrackingConfidence: 0.5 });
-      hand.landmarker = await vision.HandLandmarker.createFromOptions(files, opts('GPU')).catch(() => vision.HandLandmarker.createFromOptions(files, opts('CPU')));
+      const preferCPU = /Android|iPhone|iPad|MicroMessenger/i.test(navigator.userAgent);
+      hand.landmarker = preferCPU ? await vision.HandLandmarker.createFromOptions(files, opts('CPU')) : await vision.HandLandmarker.createFromOptions(files, opts('GPU')).catch(() => vision.HandLandmarker.createFromOptions(files, opts('CPU')));
       face.vision = vision; face.files = files; face.base = base;
     } catch (e) {
       console.error(e); status(''); toast(t('modelFail') + ' [' + stage + ']'); stopHands(); return;
@@ -2969,7 +3116,7 @@ GESTURES.forEach((ev) => window.addEventListener(ev, () => { if (window.XMusic &
 $('#toggle').addEventListener('click', () => setScatter(target < 0.5));
 
 $('#file').addEventListener('change', async (e) => {
-  const files = [...e.target.files].slice(0, 24); e.target.value = '';
+  const files = [...e.target.files].slice(0, silk ? CN : 24); e.target.value = '';
   if (!files.length) return;
   const urls = [];
   for (const f of files) {
@@ -2984,7 +3131,7 @@ $('#file').addEventListener('change', async (e) => {
   if (!urls.length) return;
   let saved = [];
   try { saved = JSON.parse(store.get('xtree.photos') || '[]'); } catch (err) {}
-  const all = saved.concat(urls).slice(-24);
+  const all = saved.concat(urls).slice(-(silk ? CN : 24));
   const ok = store.set('xtree.photos', JSON.stringify(all));
   userImgs = (await Promise.all(all.map((s) => loadImg(s).catch(() => null)))).filter(Boolean);
   setCardImages();
@@ -3021,5 +3168,6 @@ $('#copyUrl').addEventListener('click', () => {
 applyLang();
 applyTheme(theme);
 restorePhotos();
+if (silk && document.fonts) document.fonts.load('24px "Tree Kai"', SILK_WISHES.map(([zh]) => zh).join('')).then(() => { setCardImages(); refreshHangCards(); }).catch(() => {});
 requestAnimationFrame(frame);
 }
