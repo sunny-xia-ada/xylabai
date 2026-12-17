@@ -2451,6 +2451,21 @@ function paintSilkReveal(kind) {
   return new THREE.CanvasTexture(c);
 }
 const silkReveals = silk ? [0,1,2].map(paintSilkReveal) : null;
+if (silkReveals) {
+  const atlas = new Image();
+  atlas.onload = () => {
+    const cell = atlas.naturalHeight;
+    if (!cell || atlas.naturalWidth !== cell * silkReveals.length) return;
+    silkReveals.forEach((texture, i) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = cell;
+      canvas.getContext('2d').drawImage(atlas, i * cell, 0, cell, cell, 0, 0, cell, cell);
+      texture.image = canvas;
+      texture.needsUpdate = true;
+    });
+  };
+  atlas.src = 'gift-gongbi-reveals.webp?v=1217a';
+}
 const POPS = [() => bunnyTex.cheer, () => bearTex.cheer, () => lambTex];
 const gifts = [];
 let giftN = 0;
@@ -2471,6 +2486,7 @@ function dropGift(x, y, z) {
 }
 function openGiftBox(gb) {
   if (gb.open || !gb.landed) return;
+  if (silk) gifts.forEach((g) => { if (g.open) g.t = Math.max(g.t, 4.85); });
   gb.open = true; gb.t = 0; gb.pop.visible = true;
   burst(gb.tx, gb.ty + 0.8, gb.tz, 70);
   bunnyCheer();
@@ -2505,12 +2521,21 @@ function updateGifts(dt, time) {
     const t = gb.t;
     const jig = t < 0.3 ? Math.sin(t * 60) * 0.12 : 0;
     gb.sp.material.rotation = jig; gb.sp.material.opacity = 1 - Math.min(1, Math.max(0, (t - 0.3) / 0.5));
-    const up = ease(Math.min(1, Math.max(0, (t - 0.2) / 0.5))), out = ease(Math.min(1, Math.max(0, (t - 3.0) / 0.5)));
-    const hop = Math.abs(Math.sin((t - 0.2) * 3.2)) * 0.35 * (t > 0.7 ? 1 : 0);
-    const s = up * (1 - out) * 2.5;
-    gb.pop.position.set(gb.tx, gb.ty + up * 0.8 + hop, gb.tz + 0.1); gb.pop.scale.set(s * 0.8, s, 1);
-    gb.pop.material.rotation = Math.sin(t * 4) * 0.08;
-    if (t > 3.6) { scene.remove(gb.sp, gb.pop); gb.sp.material.dispose(); gb.pop.material.dispose(); gifts.splice(k, 1); }
+    const up = ease(Math.min(1, Math.max(0, (t - 0.2) / (silk ? 0.72 : 0.5))));
+    const fadeAt = silk ? 4.3 : 3.0, fadeFor = silk ? 0.72 : 0.5;
+    const out = ease(Math.min(1, Math.max(0, (t - fadeAt) / fadeFor)));
+    const hop = silk ? Math.sin(t * 1.8) * 0.07 * up : Math.abs(Math.sin((t - 0.2) * 3.2)) * 0.35 * (t > 0.7 ? 1 : 0);
+    const z = gb.tz + 0.1;
+    const maxW = visHalfW(z);
+    const size = silk ? Math.min(3.25, maxW * 0.92) : 2.5;
+    const xBound = Math.max(0, Math.min(maxW * 0.40, maxW - size * 0.66));
+    const x = silk ? THREE.MathUtils.lerp(gb.tx, THREE.MathUtils.clamp(gb.tx, -xBound, xBound), up) : gb.tx;
+    const s = up * (silk ? 1 - out * 0.08 : 1 - out) * size;
+    gb.pop.position.set(x, gb.ty + up * (silk ? 1.12 : 0.8) + hop, z);
+    gb.pop.scale.set(s * (silk ? 1 : 0.8), s, 1);
+    gb.pop.material.opacity = silk ? up * (1 - out) : 1;
+    gb.pop.material.rotation = Math.sin(t * (silk ? 1.6 : 4)) * (silk ? 0.016 : 0.08);
+    if (t > fadeAt + fadeFor + 0.1) { scene.remove(gb.sp, gb.pop); gb.sp.material.dispose(); gb.pop.material.dispose(); gifts.splice(k, 1); }
   }
 }
 
