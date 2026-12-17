@@ -6,9 +6,9 @@
   const byId=id=>document.getElementById(id);
   const all=[...document.querySelectorAll('#more [data-score]')];
   const key='xtree.chinese.score';
-  const catalog={snow:'snow.mp3',candle:'candle.mp3'};
+  const catalog={sparkle:'sparkling-shop-window.mp3',year:'may-the-coming-year.mp3',firelight:'stay-here-by-the-fire.mp3'};
   const parts=new Map();
-  let selected='snow', on=false, context, mix, bellFeed, serial=0, notice;
+  let selected='sparkle', on=false, context, mix, bellFeed, serial=0, notice;
   try{
     const old=localStorage.getItem(key);
     if(all.some(b=>b.dataset.score===old))selected=old;

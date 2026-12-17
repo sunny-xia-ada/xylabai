@@ -2277,7 +2277,7 @@ const hangWish = new THREE.Mesh(cardGeo, new THREE.MeshBasicMaterial({ side: THR
 hangPhoto.scale.setScalar(0.75); hangPhoto.position.set(2.1, -2.5, 0.05);
 hangWish.scale.setScalar(0.6); hangWish.position.set(0.6, -2.18, 0.05);
 const giftColors = CN2 ? [['#f4dcd6', '#f6ecda'], ['#f7efe8', '#ead6b4'], ['#c4232b', '#f6ecda'], ['#f0cfcb', '#f6ecda'], ['#f7e6dc', '#e2c79a'], ['#efd2d0', '#fbf3e6']] : CHINESE ? [['#c4232b', '#e8bf58'], ['#f4dcd6', '#f6ecda'], ['#a51d24', '#f6ecda'], ['#f0cfcb', '#e8bf58'], ['#8e1f24', '#e8bf58'], ['#f7e6dc', '#c4232b']] : [['#ef7f9f', '#f5c04a'], ['#7fb37a', '#ef7f9f'], ['#f2b84b', '#d8354a'], ['#7cb8e8', '#fff1c9'], ['#b48be0', '#f5c04a'], ['#ff9a6a', '#7fb37a']];
-const giftTex = giftColors.map(([body, rib], k) => {
+const giftTex = (silk ? giftColors.slice(0, 4) : giftColors).map(([body, rib], k) => {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
   if (CN2) { const red = body === '#c4232b'; cnGift(g, 40, 100, 158, 140, body, red ? '#80161b' : '#d2b2ad', rib, red ? '#bfa676' : '#c2a77c', red ? 'gold' : 'lace', 700 + k); return new THREE.CanvasTexture(c); }
   if (CHINESE) { const red = k % 2 === 0; cnBox(g, 46, 96, 164, 148, body, red ? '#6e0f15' : '#cfaea8', red ? '#f0cc6a' : '#c8202a', red ? '#9a6a1f' : '#7a0f15', red ? 'gold' : 'blossom', 700 + k); return new THREE.CanvasTexture(c); }
@@ -2286,6 +2286,43 @@ const giftTex = giftColors.map(([body, rib], k) => {
   grain(g, 256, 256, 620 + k);
   return new THREE.CanvasTexture(c);
 });
+/* Artwork is a same-origin transparent sprite sheet. Only the four parcel
+   illustrations are used, never a screenshot or a visitor's personal photos. */
+if (silk) {
+  const atlas = new Image();
+  atlas.onload = () => {
+    const cellW = Math.floor(atlas.naturalWidth / 2);
+    const cellH = Math.floor(atlas.naturalHeight / 2);
+    if (cellW < 100 || cellH < 100) return;
+    const tile = document.createElement('canvas');
+    tile.width = cellW; tile.height = cellH;
+    const ctx = tile.getContext('2d', { willReadFrequently: true });
+    [0, 3, 1, 2].forEach((cell, idx) => {
+      const sx = (cell % 2) * cellW, sy = Math.floor(cell / 2) * cellH;
+      ctx.clearRect(0, 0, cellW, cellH);
+      ctx.drawImage(atlas, sx, sy, cellW, cellH, 0, 0, cellW, cellH);
+      const rgba = ctx.getImageData(0, 0, cellW, cellH).data;
+      let x0 = cellW, y0 = cellH, x1 = 0, y1 = 0;
+      for (let y = 0; y < cellH; y++) for (let x = 0; x < cellW; x++) {
+        if (rgba[(y * cellW + x) * 4 + 3] > 36) {
+          x0 = Math.min(x0,x); y0 = Math.min(y0,y); x1 = Math.max(x1,x); y1 = Math.max(y1,y);
+        }
+      }
+      const sw = x1 - x0 + 1, sh = y1 - y0 + 1;
+      if (sw < 25 || sh < 25) return;
+      const art = document.createElement('canvas');
+      art.width = art.height = 512;
+      const pen = art.getContext('2d');
+      const s = Math.min(348 / sw, 346 / sh);
+      const w = sw * s, h = sh * s;
+      pen.imageSmoothingQuality = 'high';
+      pen.drawImage(tile, x0, y0, sw, sh, (512 - w) / 2, 478 - h, w, h);
+      giftTex[idx].image = art;
+      giftTex[idx].needsUpdate = true;
+    });
+  };
+  atlas.src = 'sleigh-parcels-reference.webp?v=1217b';
+}
 const hangGift = new THREE.Sprite(new THREE.SpriteMaterial({ map: giftTex[0], transparent: true }));
 hangGift.center.set(0.5, 0.9); hangGift.scale.setScalar(0.85); hangGift.position.set(3.15, -1.55, 0.05);
 sleigh.add(hangPhoto, hangWish, hangGift);
