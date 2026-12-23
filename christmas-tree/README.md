@@ -35,7 +35,7 @@ A particle Christmas tree you control with your hands through the webcam. It ope
 - Chinese UI by default, English toggle
 - Smooth on phones: tracks one hand, and lowers the drawing resolution by itself when a device can't keep up
 - Works without a camera: tap the letter to open, tap empty space for fireworks and Santa, tap a present to open it, Space or double-click to scatter/gather, click a photo to enlarge, Esc to put it back, drag to rotate
-- Guestbook, feedback and tip (on `chinese.html`, under More): visitors can leave messages and reply to each other; feedback goes privately to the creator, who reads it (and removes messages) on `guestbook-admin.html`; the Tip panel shows the creator's own WeChat Pay / Alipay QR codes (`tip-wechat.webp`, `tip-alipay.webp`) and the Tip button stays hidden until those images are added. Messages and feedback are stored by an EdgeOne Pages Edge Function in the `claude` repo (`christmas-tree/edge-functions/api/xtree`), which keeps them in EdgeOne Makers Blob storage (no console setup) and needs an `ADMIN_PASSWORD` environment variable on that EdgeOne project.
+- Guestbook, feedback and tip (on `chinese.html`, under More): visitors can leave messages and reply to each other; feedback goes privately to the creator, who reads it (and removes messages) on `guestbook-admin.html`; the Tip panel shows the creator's own WeChat Pay / Alipay QR codes (`tip-wechat.webp`, `tip-alipay.webp`) and the Tip button stays hidden until those images are added. Messages and feedback are stored by a Cloudflare Pages project at `tree.xylabai.com` (code in the `claude` repo, `xtree-api/`), which keeps them in a D1 database and reads the admin password from its `ADMIN_PASSWORD` secret.
 
 ## Deploy
 

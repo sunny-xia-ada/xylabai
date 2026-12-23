@@ -48,7 +48,7 @@ button.del{background:none;color:#9c3224;border:0;padding:0 4px;font-size:13px}
 </main>
 <script>
 (() => {
-  const API = /edgeone\.run$/.test(location.hostname) ? '/api/xtree' : 'https://claude-dpq6pfi5kbgt.edgeone.run/api/xtree';
+  const API = 'https://tree.xylabai.com/api/xtree';
   const $ = (s) => document.querySelector(s);
   let pw = sessionStorage.getItem('xtree.admin') || '', tab = 'feedback';
   const ERR = { wrong_password: 'Wrong password · 密码不对', no_password_set: 'ADMIN_PASSWORD is not set in EdgeOne yet · EdgeOne 里还没设管理密码', storage_not_ready: 'KV storage is not bound yet · 还没绑定 KV 存储' };

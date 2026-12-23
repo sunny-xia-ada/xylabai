@@ -1,8 +1,8 @@
 /* Guestbook (visitors can reply to each other), private feedback form and tip QR codes.
-   Comments and feedback are stored by an EdgeOne Pages Edge Function (see the claude repo,
-   christmas-tree/edge-functions/api/xtree). Tip QR codes are plain images in this folder. */
+   Comments and feedback are stored by a Cloudflare Pages Function at tree.xylabai.com (see the
+   claude repo, xtree-api/). Tip QR codes are plain images in this folder. */
 (() => {
-  const API = /edgeone\.run$/.test(location.hostname) ? '/api/xtree' : 'https://claude-dpq6pfi5kbgt.edgeone.run/api/xtree';
+  const API = 'https://tree.xylabai.com/api/xtree';
   const TIPS = [['tip-wechat.webp', 'wechat'], ['tip-alipay.webp', 'alipay']];
   const T = {
     zh: { board: '留言板', feedback: '反馈', tip: '打赏', close: '关闭', name: '名字（可不填）', guest: '访客',
