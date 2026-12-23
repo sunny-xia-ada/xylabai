@@ -62,8 +62,8 @@
       .split('\n').slice(0, 6).join('\n').replace(/\n{3,}/g, '\n\n').trim();
     return chars(s).slice(0, MSG_MAX).join('').trim();
   };
-  const wrap = document.createElement('label'); wrap.className = 'share-msgbox';
-  const cap = document.createElement('span');
+  const wrap = document.createElement('div'); wrap.className = 'share-msgbox';
+  const cap = document.createElement('label'); cap.htmlFor = 'shareMsg';
   const area = document.createElement('textarea'); area.id = 'shareMsg'; area.rows = 3; area.autocomplete = 'off';
   const count = document.createElement('small'); count.className = 'share-count';
   // Blessings to shuffle through. The sender's own words stay in the cycle, so they can always come back.
