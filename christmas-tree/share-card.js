@@ -28,7 +28,7 @@
       cardTip: '长按图片 →「发送给朋友」，朋友长按图片识别二维码就能打开圣诞树。',
       cardTipSave: '长按图片保存到相册，再在微信里发给朋友，朋友长按图片识别二维码就能打开圣诞树。',
       cardTip2: '也可以长按图片选「识别图中二维码」，圣诞树打开后点右上角「⋯」→「转发给朋友」，有时能发成卡片（卡片标题不带名字，点开有名字和祝福）。',
-      scan: '长按识别二维码 · 打开圣诞树', making: '正在生成…', close: '关闭',
+      scan: '长按识别', making: '正在生成…', close: '关闭', nextArt: '换一张画', nextWords: '换一句祝福', shuffle: '换一句', backToMine: '已换回你写的那句。',
     },
     en: {
       head: 'Send the tree to a friend', send: 'Send', image: 'Make a greeting picture', copy: 'Copy link',
@@ -40,7 +40,7 @@
       cardTip: 'Press and hold the picture → Send to Chat. Your friend presses and holds it to scan the QR code and open the tree.',
       cardTipSave: 'Press and hold the picture to save it, then send it in WeChat. Your friend presses and holds it to scan the QR code.',
       cardTip2: 'Or press and hold → Scan QR code; once the tree opens, tap ⋯ → Send to Chat. This sometimes sends a card (its title has no names; the tree inside does).',
-      scan: 'Scan to open the tree', making: 'Making…', close: 'Close',
+      scan: 'Scan me', making: 'Making…', close: 'Close', nextArt: 'Another painting', nextWords: 'Another blessing', shuffle: 'Shuffle', backToMine: 'Back to the one you wrote.',
     },
   };
   const L = () => (document.documentElement.lang === 'en' ? 'en' : 'zh');
@@ -52,7 +52,7 @@
   const tip = document.createElement('p'); tip.className = 'note share-tip';
   const msg = document.createElement('p'); msg.className = 'note share-msg'; msg.setAttribute('role', 'status');
   const css = document.createElement('style');
-  css.textContent = '#shareSheet .share-tip{margin:8px 0 0;color:var(--ink);white-space:pre-line}#shareSheet .share-msg{margin:4px 0 0;min-height:1.2em}#shareSheet .send-row{margin:6px 0 8px}#shareSheet .send-row button{width:100%;justify-content:center;font-size:15px;padding:9px 14px}#shareSheet .linkbox[hidden]{display:none}#shareSheet .img-row{margin:6px 0 0}#shareSheet .img-row button{width:100%;justify-content:center;background:none;color:var(--ink);border:1px solid var(--line)}#shareSheet.wechat .img-row button{background:#aa3a29;color:#fff3db;border-color:#a13123;font-size:15px;padding:9px 14px}.xcard{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(36,22,13,.97);color:#fdf1dd;text-align:center;font:14px/1.6 var(--song,serif)}.xcard[hidden]{display:none}.xcard img{max-width:min(92vw,460px);max-height:70vh;width:auto;height:auto;box-shadow:0 8px 30px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto}.xcard p{margin:0;max-width:460px}.xcard small{opacity:.8;max-width:460px}.xcard button{border:1px solid #ecc990;background:none;color:#fdf1dd;font:14px var(--song,serif);padding:6px 18px;cursor:pointer}#shareSheet .share-msgbox{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);margin:4px 0 6px}#shareSheet .share-msgbox textarea{font:inherit;font-size:16px;line-height:1.5;padding:6px 8px;border-radius:2px;border:1px solid var(--line);background:#fffaf3;color:var(--ink);resize:vertical;min-height:4.6em}#shareSheet .share-count{align-self:flex-end;font-size:11px}';
+  css.textContent = '#shareSheet .share-tip{margin:8px 0 0;color:var(--ink);white-space:pre-line}#shareSheet .share-msg{margin:4px 0 0;min-height:1.2em}#shareSheet .send-row{margin:6px 0 8px}#shareSheet .send-row button{width:100%;justify-content:center;font-size:15px;padding:9px 14px}#shareSheet .linkbox[hidden]{display:none}#shareSheet .img-row{margin:6px 0 0}#shareSheet .img-row button{width:100%;justify-content:center;background:none;color:var(--ink);border:1px solid var(--line)}#shareSheet.wechat .img-row button{background:#aa3a29;color:#fff3db;border-color:#a13123;font-size:15px;padding:9px 14px}.xcard{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(36,22,13,.97);color:#fdf1dd;text-align:center;font:14px/1.6 var(--song,serif)}.xcard[hidden]{display:none}.xcard img{max-width:min(92vw,460px);max-height:70vh;width:auto;height:auto;box-shadow:0 8px 30px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto}.xcard p{margin:0;max-width:460px}.xcard small{opacity:.8;max-width:460px}.xcard button{border:1px solid #ecc990;background:none;color:#fdf1dd;font:14px var(--song,serif);padding:6px 18px;cursor:pointer}#shareSheet .share-msgbox{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);margin:4px 0 6px}#shareSheet .share-msgbox textarea{font:inherit;font-size:16px;line-height:1.5;padding:6px 8px;border-radius:2px;border:1px solid var(--line);background:#fffaf3;color:var(--ink);resize:vertical;min-height:4.6em}#shareSheet .share-count{align-self:flex-end;font-size:11px}#shareSheet .share-caprow{display:flex;justify-content:space-between;align-items:center;gap:8px}#shareSheet .share-shuffle{border:1px solid var(--line);background:none;color:var(--ink);font:12px var(--song,serif);padding:2px 10px;border-radius:2px;cursor:pointer;min-height:0}.xcard .xrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}';
   document.head.append(css);
 
   const MSG_MAX = 120;
@@ -66,7 +66,33 @@
   const cap = document.createElement('span');
   const area = document.createElement('textarea'); area.id = 'shareMsg'; area.rows = 3; area.autocomplete = 'off';
   const count = document.createElement('small'); count.className = 'share-count';
-  wrap.append(cap, area, count);
+  // Blessings to shuffle through. The sender's own words stay in the cycle, so they can always come back.
+  const PRESETS = [
+    '愿你被温柔以待，圣诞快乐，岁岁平安。',
+    '松间灯火常明，愿你新年万事顺意。',
+    '雪落无声，愿你心里一直有光。',
+    '圣诞快乐！愿所求皆如愿，所行皆坦途。',
+    '一棵会发光的树送给你，愿你的冬天暖暖的。',
+    '梅开雪里，灯亮松间，愿你平安喜乐。',
+    '愿这一年的辛苦都被看见，新的一年轻松一点。',
+    '今夜灯火可亲，愿你和想见的人都能相见。',
+    '圣诞快乐，愿你永远有热爱，也永远被爱。',
+    '岁末安康，愿你健康快乐，常有好消息。',
+  ];
+  let own = '', turn = -1;
+  const shuffleBtn = document.createElement('button'); shuffleBtn.type = 'button'; shuffleBtn.className = 'share-shuffle';
+  function nextWords() {
+    const cycle = own ? [own, ...PRESETS] : PRESETS;
+    turn = (turn + 1) % cycle.length;
+    if (own && cycle[turn] === area.value && cycle.length > 1) turn = (turn + 1) % cycle.length;
+    area.value = cycle[turn];
+    countUp(); sync();
+    msg.textContent = own && area.value === own ? t('backToMine') : '';
+  }
+  shuffleBtn.addEventListener('click', nextWords);
+  const capRow = document.createElement('span'); capRow.className = 'share-caprow';
+  capRow.append(cap, shuffleBtn);
+  wrap.append(capRow, area, count);
   const names = sheet.querySelector('.names'); (names || box).after(wrap);
   const body = document.querySelector('#letter .lbody');
   const countUp = () => {
@@ -107,6 +133,7 @@
   const render = () => {
     if (head) head.textContent = t('head');
     cap.textContent = t('msg');
+    shuffleBtn.textContent = t('shuffle');
     area.placeholder = stockText;
     countUp();
     send.hidden = mode !== 'share';
@@ -136,44 +163,67 @@
     });
     return out;
   }
+  // The QR code holds a short address (/c/<id>) for these names and words, so it can sit small in a corner.
+  const CARD_API = 'https://tree.xylabai.com/api/xtree/card';
+  const ids = new Map();
+  async function cardAddress() {
+    const f = fields(), key = JSON.stringify(f);
+    if (ids.has(key)) return ids.get(key);
+    try {
+      const r = await fetch(CARD_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ to: f.a, from: f.b, msg: f.m, c: f.c }) });
+      const d = await r.json();
+      if (r.ok && d.id && /^[A-Za-z0-9]{8}$/.test(d.id)) { const link = 'https://tree.xylabai.com/c/' + d.id; ids.set(key, link); return link; }
+    } catch (_) { /* offline or blocked: fall back to the long self-contained address */ }
+    return qrLink();
+  }
+  let scene = Math.floor(Math.random() * (window.XCardArt ? window.XCardArt.count : 1));
+  const defaultWords = () => stockText.split('\n').map((l) => l.trim()).filter((l) => /[\u4e00-\u9fff]/.test(l)).slice(0, 3).join('\n') || '圣诞快乐';
   async function makeCard() {
-    const f = fields();
-    const W = 900, pad = 50, inner = W - pad * 2;
+    const f = fields(), art = window.XCardArt, meta = art.scenes[scene % art.count];
+    const W = 1080, AH = 1200, pad = 70, serif = '"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
     const title = `${f.b}送${f.a || '你'}一个圣诞🎄祝福`;
-    const words = f.m || '梅梢栖雀，松间灯火。\n轻触树上的中国结，拆开一份圣诞祝福。';
-    const qr = window.qrcode(0, 'M'); qr.addData(qrLink()); qr.make();
-    let q = qr;
-    if (q.getModuleCount() > 73) { q = window.qrcode(0, 'L'); q.addData(qrLink()); q.make(); }
-    const n = q.getModuleCount(), cell = Math.max(4, Math.floor(640 / (n + 8))), qs = cell * (n + 8);
-    const g0 = document.createElement('canvas').getContext('2d');
-    const serif = '"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
-    g0.font = `600 50px ${serif}`; const tl = wrapLines(g0, title, inner);
-    g0.font = `34px ${serif}`; const wl = wrapLines(g0, words, inner - 40);
-    const art = await loadImg('christmas-og.jpg').catch(() => null);
-    const artH = art ? Math.round(inner * art.height / art.width) : 0;
-    const H = pad + artH + 50 + tl.length * 66 + 20 + wl.length * 52 + 40 + qs + 90 + pad;
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const words = f.m || defaultWords();
+    const m0 = document.createElement('canvas').getContext('2d');
+    m0.font = `600 56px ${serif}`; const tl = wrapLines(m0, title, W - pad * 2);
+    m0.font = `38px ${serif}`; const wl = wrapLines(m0, words, W - pad * 2 - 40);
+    const band = 70 + tl.length * 72 + 18 + wl.length * 56 + 40;
+    const [picture, link] = await Promise.all([art.paint(scene, W, AH), cardAddress()]);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = band + AH;
     const g = cv.getContext('2d');
-    g.fillStyle = '#f6ead5'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#b48a5f'; g.lineWidth = 3; g.strokeRect(18, 18, W - 36, H - 36);
-    g.strokeStyle = '#976b43'; g.lineWidth = 1.5; g.strokeRect(28, 28, W - 56, H - 56);
-    let y = pad;
-    if (art) { g.drawImage(art, pad, y, inner, artH); y += artH; }
-    y += 50; g.textAlign = 'center'; g.textBaseline = 'top';
-    g.fillStyle = '#8e2b20'; g.font = `600 50px ${serif}`; tl.forEach((l) => { g.fillText(l, W / 2, y); y += 66; });
-    y += 20; g.fillStyle = '#553529'; g.font = `34px ${serif}`; wl.forEach((l) => { g.fillText(l, W / 2, y); y += 52; });
-    y += 40;
-    const x0 = (W - qs) / 2; g.fillStyle = '#ffffff'; g.fillRect(x0, y, qs, qs); g.fillStyle = '#1d120c';
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(x0 + (c + 4) * cell, y + (r + 4) * cell, cell, cell);
-    y += qs + 26; g.fillStyle = '#774d39'; g.font = `30px ${serif}`; g.fillText(t('scan'), W / 2, y);
-    g.font = `22px ${serif}`; g.fillText('xylabai.com', W / 2, y + 42);
+    // paper band in the painting's own tone, melting into the painting
+    g.fillStyle = meta.base; g.fillRect(0, 0, W, band + 40);
+    g.drawImage(picture, 0, band);
+    const fade = g.createLinearGradient(0, band - 2, 0, band + 320);
+    fade.addColorStop(0, meta.base); fade.addColorStop(.35, meta.base + 'b0'); fade.addColorStop(1, meta.base + '00');
+    g.fillStyle = fade; g.fillRect(0, band - 2, W, 322);
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    let y = 70;
+    g.fillStyle = meta.title; g.font = `600 56px ${serif}`; tl.forEach((l) => { g.fillText(l, W / 2, y); y += 72; });
+    y += 18; g.fillStyle = meta.ink; g.font = `38px ${serif}`; wl.forEach((l) => { g.fillText(l, W / 2, y); y += 56; });
+    // small QR label in the lower right corner
+    let q = window.qrcode(0, 'M'); q.addData(link); q.make();
+    if (q.getModuleCount() > 41) { q = window.qrcode(0, 'L'); q.addData(link); q.make(); }
+    const n = q.getModuleCount(), size = n > 41 ? 300 : 196, cell = Math.floor(size / (n + 4)), qs = cell * (n + 4);
+    const lw = qs + 28, lh = qs + 74, lx = W - lw - 34, ly = cv.height - lh - 34;
+    g.fillStyle = 'rgba(250,242,226,.96)'; g.fillRect(lx, ly, lw, lh);
+    g.strokeStyle = '#9c6b45'; g.lineWidth = 2; g.strokeRect(lx + 5, ly + 5, lw - 10, lh - 10);
+    const qx = lx + 14, qy = ly + 14;
+    g.fillStyle = '#ffffff'; g.fillRect(qx, qy, qs, qs); g.fillStyle = '#1d120c';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(qx + (c + 2) * cell, qy + (r + 2) * cell, cell, cell);
+    g.fillStyle = '#6b4530'; g.font = `26px ${serif}`; g.fillText(t('scan'), lx + lw / 2, qy + qs + 14);
     return cv.toDataURL('image/png');
   }
   const over = document.createElement('div'); over.className = 'xcard'; over.hidden = true;
   const pic = document.createElement('img'); pic.alt = '';
   const p1 = document.createElement('p'); const p2 = document.createElement('small');
   const shut = document.createElement('button'); shut.type = 'button';
-  over.append(pic, p1, p2, shut); document.body.append(over);
+  const artBtn = document.createElement('button'); artBtn.type = 'button';
+  const wordBtn = document.createElement('button'); wordBtn.type = 'button';
+  const xrow = document.createElement('div'); xrow.className = 'xrow'; xrow.append(artBtn, wordBtn, shut);
+  over.append(pic, p1, p2, xrow); document.body.append(over);
+  async function redraw() { artBtn.disabled = wordBtn.disabled = true; try { pic.src = await makeCard(); } catch (_) {} artBtn.disabled = wordBtn.disabled = false; }
+  artBtn.addEventListener('click', () => { scene = (scene + 1) % window.XCardArt.count; redraw(); });
+  wordBtn.addEventListener('click', () => { nextWords(); redraw(); });
   shut.addEventListener('click', () => { over.hidden = true; });
   over.addEventListener('click', (e) => { if (e.target === over) over.hidden = true; });
   ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((ev) => over.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
@@ -184,7 +234,7 @@
       pic.alt = t('image');
       p1.textContent = t(mode === 'wechat' ? 'cardTip' : 'cardTipSave');
       p2.textContent = mode === 'wechat' ? t('cardTip2') : '';
-      shut.textContent = t('close');
+      shut.textContent = t('close'); artBtn.textContent = t('nextArt'); wordBtn.textContent = t('nextWords');
       over.hidden = false;
     } catch (_) { msg.textContent = t('manual'); }
     imgBtn.disabled = false; imgBtn.textContent = t('image');
@@ -202,7 +252,7 @@
     catch (err) { if (err && err.name === 'AbortError') msg.textContent = t('cancel'); else await copyLink(); }
   });
   copy.addEventListener('click', copyLink);
-  area.addEventListener('input', () => { countUp(); sync(); });
+  area.addEventListener('input', () => { countUp(); sync(); own = area.value.trim() ? area.value : ''; turn = -1; });
   // Opened from someone's share link: whoever passes it on is that link's recipient, never its sender.
   const here = new URLSearchParams(location.search);
   const linkTo = (here.get('to') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
