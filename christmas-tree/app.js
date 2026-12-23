@@ -2767,7 +2767,7 @@ function classify(lm) {
   // in a fist the index tip curls back into the palm (no further from the wrist than its knuckle),
   // and in a closing bud the middle tip is at the thumb too, so neither counts
   const midFar = D(lm[12], lm[4]) / s > 0.35 && D(lm[0], lm[8]) > D(lm[0], lm[5]) * 1.1;
-  return { ext, pinch, peace, bunched, midFar, px: lm[9].x, x: (lm[4].x + lm[8].x) / 2, y: (lm[4].y + lm[8].y) / 2 };
+  return { ext, pinch, peace, bunched, midFar, size: s, px: lm[9].x, x: (lm[4].x + lm[8].x) / 2, y: (lm[4].y + lm[8].y) / 2 };
 }
 const toNdc = (x, y) => [Math.max(-1, Math.min(1, -(x - 0.5) * 2.4)), Math.max(-1, Math.min(1, -(y - 0.5) * 2.4))];
 function trackHands() {
@@ -2793,10 +2793,24 @@ function trackHands() {
   status(`${t('tracking')} · ${t('hands')(hands.length)}${anyOpen ? ' · ✋' : anyFist ? ' · ✊' : anyPeace ? ' · ✌️' : pinchHand ? ' · 🤏' : ''}`);
   // wave: an open hand sweeping sideways
   const wv = pinchHand || hand.pinchOn ? null : info.find((h) => h.ext >= 3 && !h.bunched);
-  hand.trail = wv ? hand.trail.filter((p) => now - p.t < 320).concat({ t: now, x: wv.px }) : [];
-  if (hand.trail.length > 3 && now > hand.waveCool) {
-    const dx = hand.trail[hand.trail.length - 1].x - hand.trail[0].x;
-    if (Math.abs(dx) > 0.2) { hand.waveCool = now + 900; hand.trail = []; onWave(dx < 0 ? 1 : -1); }
+  if (silk) {
+    // Chinese page: a slow phone gives only a few readings per wave, and a fast hand often blurs for a frame
+    // (lost, or read with fewer fingers). So the window follows the camera's pace, a stray frame no longer wipes
+    // the sweep, a far-away hand needs a shorter sweep, and the move must still be quick, not a slow drift.
+    const win = Math.min(700, Math.max(320, (hand.dt || 33) * 4.5));
+    if (pinchHand || hand.pinchOn || anyBunch) hand.trail = [];
+    else { hand.trail = hand.trail.filter((p) => now - p.t < win); if (wv) hand.trail.push({ t: now, x: wv.px }); }
+    if (wv && hand.trail.length >= 3 && now > hand.waveCool) {
+      const last = hand.trail[hand.trail.length - 1], min = Math.max(0.13, Math.min(0.2, wv.size * 1.3));
+      const from = hand.trail.slice(0, -2).find((p) => { const d = Math.abs(last.x - p.x); return d > min && d / Math.max(1, last.t - p.t) > min / 450; });
+      if (from) { const dx = last.x - from.x; hand.waveCool = now + 900; hand.trail = []; onWave(dx < 0 ? 1 : -1); }
+    }
+  } else {
+    hand.trail = wv ? hand.trail.filter((p) => now - p.t < 320).concat({ t: now, x: wv.px }) : [];
+    if (hand.trail.length > 3 && now > hand.waveCool) {
+      const dx = hand.trail[hand.trail.length - 1].x - hand.trail[0].x;
+      if (Math.abs(dx) > 0.2) { hand.waveCool = now + 900; hand.trail = []; onWave(dx < 0 ? 1 : -1); }
+    }
   }
   const moving = hand.trail.length > 1 && Math.abs(hand.trail[hand.trail.length - 1].x - hand.trail[0].x) > 0.12; // a hand held up always drifts a little
   // bloom: fingertips bunched together, then opened -> fireworks, next time Santa
