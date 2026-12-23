@@ -22,7 +22,7 @@
       head: '把圣诞树发给朋友', send: '发给朋友', image: '生成贺卡图片', copy: '复制链接',
       wechat: '点「生成贺卡图片」，长按图片「发送给朋友」。朋友长按图片「识别图中二维码」，就能打开写着名字的圣诞树。',
       share: '点「发给朋友」，在分享菜单里选微信。要是对方收到的只是一行网址，就点「生成贺卡图片」，保存后发到微信。',
-      copy: '复制的链接粘贴到微信只会显示一行网址。也可以点「生成贺卡图片」，保存后发到微信。',
+      copyNote: '复制的链接粘贴到微信只会显示一行网址。也可以点「生成贺卡图片」，保存后发到微信。',
       copied: '链接已复制。', manual: '没能自动复制，请长按链接选「复制」。', cancel: '未发送。',
       msg: '祝福语（可不填，不填就用默认的）',
       cardTip: '长按图片 →「发送给朋友」，朋友长按图片识别二维码就能打开圣诞树。',
@@ -34,7 +34,7 @@
       head: 'Send the tree to a friend', send: 'Send', image: 'Make a greeting picture', copy: 'Copy link',
       wechat: 'Tap Make a greeting picture, then press and hold the picture and choose Send to Chat. Your friend presses and holds it to scan the QR code and open the tree.',
       share: 'Tap Send and pick WeChat. If it arrives as a plain link, tap Make a greeting picture, save it and send it in WeChat.',
-      copy: 'A copied link pasted into WeChat shows as a plain link. You can also make a greeting picture, save it and send it in WeChat.',
+      copyNote: 'A copied link pasted into WeChat shows as a plain link. You can also make a greeting picture, save it and send it in WeChat.',
       copied: 'Link copied.', manual: 'Could not copy automatically. Press and hold the link to copy it.', cancel: 'Not sent.',
       msg: 'Your blessing (optional; leave it empty to keep the default)',
       cardTip: 'Press and hold the picture → Send to Chat. Your friend presses and holds it to scan the QR code and open the tree.',
@@ -113,7 +113,7 @@
     send.textContent = t('send');
     copy.textContent = t('copy');
     imgBtn.textContent = t('image');
-    tip.textContent = t(mode);
+    tip.textContent = t(mode === 'copy' ? 'copyNote' : mode);
   };
   const sync = () => { url.value = cardLink(false); };
 
@@ -203,6 +203,17 @@
   });
   copy.addEventListener('click', copyLink);
   area.addEventListener('input', () => { countUp(); sync(); });
+  // Opened from someone's share link: whoever passes it on is that link's recipient, never its sender.
+  const here = new URLSearchParams(location.search);
+  const linkTo = (here.get('to') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+  const linkFrom = (here.get('from') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+  const ownName = () => { try { return localStorage.getItem('xtree.from') || ''; } catch (_) { return ''; } };
+  let nameFixed = false;
+  $('share').addEventListener('click', () => {
+    if (nameFixed || !(here.has('to') || here.has('from'))) return;
+    nameFixed = true;
+    if (!ownName() && (from.value === linkFrom || !from.value)) from.value = linkTo;
+  });
   $('share').addEventListener('click', () => { render(); setTimeout(() => { sync(); msg.textContent = ''; }, 0); });
   [to, from].forEach((f) => f && f.addEventListener('input', () => setTimeout(sync, 0)));
   new MutationObserver(() => { if (body && !theirs) stockText = body.textContent; render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
