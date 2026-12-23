@@ -9,10 +9,7 @@
   const catalog={sparkle:'sparkling-shop-window.mp3',year:'may-the-coming-year.mp3',firelight:'stay-here-by-the-fire.mp3'};
   const parts=new Map();
   let selected='sparkle', on=false, context, mix, bellFeed, serial=0, notice;
-  try{
-    const old=localStorage.getItem(key);
-    if(all.some(b=>b.dataset.score===old))selected=old;
-  }catch(e){}
+  // Every visit opens on the first song in the list; a song picked last time is not restored.
   const english=()=>document.documentElement.lang==='en';
   function update(){
     for(const b of all){
