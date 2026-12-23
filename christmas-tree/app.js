@@ -3143,7 +3143,7 @@ function fillLetter() {
   const sg = $('#sign'); sg.textContent = fromName ? t('sign')(fromName) : ''; sg.hidden = !fromName;
 }
 if (silk) {
-  if (!toName && !fromName) {
+  if (!toName && !fromName && !(qs.get('msg') || '').trim()) { // a link with only a custom blessing still opens on the letter
     $('#letter').hidden = true;
     intro.opened = true;
     $('#toggle').disabled = false;
