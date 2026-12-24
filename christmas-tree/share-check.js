@@ -88,9 +88,10 @@
   let own = '', turn = -1;
   const shuffleBtn = document.createElement('button'); shuffleBtn.type = 'button'; shuffleBtn.className = 'share-shuffle';
   function nextWords() {
-    const cycle = own ? [own, ...PRESETS] : PRESETS;
+    const ready = mode === 'wechat' ? ['', ...PRESETS] : PRESETS; // '' is the tree's own dedication
+    const cycle = own ? [own, ...ready] : ready;
     turn = (turn + 1) % cycle.length;
-    if (own && cycle[turn] === area.value && cycle.length > 1) turn = (turn + 1) % cycle.length;
+    if ((own || mode === 'wechat') && cycle[turn] === area.value && cycle.length > 1) turn = (turn + 1) % cycle.length;
     area.value = cycle[turn];
     countUp(); sync();
     msg.textContent = own && area.value === own ? t('backToMine') : '';
@@ -105,7 +106,7 @@
     let a = chars(area.value);
     if (a.length > MSG_MAX) { area.value = a.slice(0, MSG_MAX).join(''); a = chars(area.value); }
     count.textContent = a.length + ' / ' + MSG_MAX;
-    if (wx) wx.words.textContent = t('wxWords') + '：' + (area.value.trim() || stockText.trim()).replace(/\s*\n\s*/g, ' ');
+    if (wx) wx.words.textContent = t('wxWords') + '：' + (area.value.trim() || defaultWords()).replace(/\s*\n\s*/g, ' ');
   };
   let wx = null; // the short form inside WeChat
 
@@ -286,7 +287,7 @@
     [to, from].forEach((f) => { f.enterKeyHint = 'send'; });
     form.append(to, from, signLine, wordLine, wrap, go);
     (head || box).after(form);
-    let editing = false, picked = false;
+    let editing = false;
     const asked = new Set(); // an empty name is pointed out once, then respected
     wx = { words, render() {
       to.placeholder = t('wxTo'); from.placeholder = t('wxFrom'); to.setAttribute('aria-label', t('wxTo')); from.setAttribute('aria-label', t('wxFrom'));
@@ -309,7 +310,6 @@
     $('share').addEventListener('click', () => {
       if (sheet.hidden) return;
       asked.clear();
-      if (!picked && !area.value) { picked = true; turn = Math.floor(Math.random() * PRESETS.length); area.value = PRESETS[turn]; } // a blessing is ready; it can be changed
       editing = !from.value.trim();
       render();
       to.focus({ preventScroll: true });
