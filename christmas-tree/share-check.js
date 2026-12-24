@@ -306,7 +306,6 @@
     const leave = () => {
       if (!to.value.trim() && !asked.has('to')) { asked.add('to'); msg.textContent = t('needTo'); to.focus(); return; }
       if (!from.value.trim() && !asked.has('from')) { asked.add('from'); msg.textContent = t('needFrom'); editing = true; wx.render(); from.focus(); return; }
-      try { document.cookie = 'xshare=' + new URL(qrLink()).searchParams.get('p') + '; Path=/; Max-Age=900; SameSite=Lax' + (/(^|\.)xylabai\.com$/.test(location.hostname) ? '; Domain=.xylabai.com; Secure' : ''); } catch (_) {}
       showCode();
     };
     // The code opens the named address directly, so that address is also the one WeChat forwards.
@@ -316,8 +315,13 @@
     press.append(list, code, then, back); document.body.append(press);
     ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((ev) => press.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
     back.addEventListener('click', () => { press.hidden = true; });
-    function showCode() {
-      const link = qrLink();
+    async function showCode() {
+      go.disabled = true; msg.textContent = t('making');
+      let link = qrLink();
+      if (link.length > 200) link = await cardAddress(); // a long blessing: the short address keeps the code easy to read
+      go.disabled = false; msg.textContent = '';
+      const mark = (link.match(/(?:p=|\/c\/)([\w-]+)$/) || [])[1] || '1';
+      try { document.cookie = 'xshare=' + mark + '; Path=/; Max-Age=900; SameSite=Lax' + (/(^|\.)xylabai\.com$/.test(location.hostname) ? '; Domain=.xylabai.com; Secure' : ''); } catch (_) {}
       let q = window.qrcode(0, 'M'); q.addData(link); q.make();
       if (q.getModuleCount() > 57) { q = window.qrcode(0, 'L'); q.addData(link); q.make(); }
       const n = q.getModuleCount(), cell = Math.max(6, Math.floor(640 / (n + 8))), size = cell * (n + 8);
