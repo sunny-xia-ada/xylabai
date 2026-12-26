@@ -305,158 +305,167 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 .stop:before{content:"";position:absolute;bottom:75%;width:20cqw;height:16cqw}
 .stop:focus-visible .tag{outline:3px solid #153643;outline-offset:2px}
 @media(min-width:501px) and (max-width:899px){.tour .sheet{max-width:510px;margin:auto}}
-body[data-m=rom]{--bg:#fbf9f2;--ink:#232e3b;--acc:#354c66;--field:#eeeee9;--soft:#586673;--pad:clamp(20px,4vw,80px)}
-body[data-m=rom]:before{content:"";position:fixed;inset:-12%;background:var(--vista) center/cover;filter:blur(56px) saturate(.78);z-index:-1}
-body[data-m=rom]{padding:5svh 5vw}
-body[data-m=rom].playing{padding-bottom:150px}
-body[data-m=rom] #bar{border:none;padding:12px calc(var(--pad) - 10px);border-radius:16px 16px 0 0;position:relative;font-size:14px}
-body[data-m=rom] #back{font-weight:400}
-body[data-m=rom] #bar .piano:not([aria-pressed=true]){background:transparent}
-body[data-m=rom] #where{font:12px var(--en);letter-spacing:.15em}
-body[data-m=rom] #view{background:var(--bg);border-radius:0 0 16px 16px;min-height:calc(90svh - 68px);overflow:clip}
-.romPage{min-height:calc(90svh - 68px);position:relative;isolation:isolate;padding:6svh var(--pad) max(38svh,245px)}
-.seaEdge{position:absolute;inset:auto 0 0;height:53%;z-index:-1;background:var(--vista) center 62%/cover;mask-image:linear-gradient(transparent,#000 55%);animation:tide 18s ease-in-out infinite alternate}
-@keyframes tide{to{background-position:53% 68%;transform:scale(1.025);transform-origin:bottom}}
-.romPage .columns{display:grid;grid-template-columns:2.8fr 1fr 1fr .95fr;gap:2vw}
-.romTitle h1{font:500 clamp(25px,3.1vw,64px)/1.25 var(--show);letter-spacing:.01em}
-.romTitle p{font:italic clamp(18px,1.8vw,36px)/1.5 Georgia,serif;color:#526276;margin:6px 0 24px}
-.romPage a{text-decoration:none}
-.romPage .walkTo{display:inline-flex;align-items:center;gap:24px;font-size:15px;border-bottom:1px solid #8f969b;min-height:44px}
+body[data-page]:not([data-page=""]){--bg:#fbf9f2;--ink:#232e3b;--acc:#354c66;--field:#eeeee9;--soft:#586673;--pad:clamp(20px,4vw,80px)}
+body[data-page]:not([data-page=""]):before{content:"";position:fixed;inset:-12%;background:var(--vista) center/cover;filter:blur(56px) saturate(.78);z-index:-1}
+body[data-page]:not([data-page=""]){padding:5svh 5vw}
+body[data-page]:not([data-page=""]).playing{padding-bottom:150px}
+body[data-page]:not([data-page=""]) #bar{border:none;padding:12px calc(var(--pad) - 10px);border-radius:16px 16px 0 0;position:relative;font-size:14px}
+body[data-page]:not([data-page=""]) #back{font-weight:400}
+body[data-page]:not([data-page=""]) #bar .piano:not([aria-pressed=true]){background:transparent}
+body[data-page]:not([data-page=""]) #where{font:12px var(--en);letter-spacing:.15em}
+body[data-page]:not([data-page=""]) #view{background:var(--bg);border-radius:0 0 16px 16px;min-height:calc(90svh - 68px);overflow:clip}
+.museumPage{min-height:calc(90svh - 68px);position:relative;isolation:isolate;padding:6svh var(--pad) max(38svh,245px)}
+.galleryEdge{position:absolute;inset:auto 0 0;height:53%;z-index:-1;background:var(--vista) center var(--gallery-y)/cover;mask-image:linear-gradient(transparent,#000 38%);animation:galleryDrift 18s ease-in-out infinite alternate}
+@keyframes galleryDrift{to{transform:scale(1.025);transform-origin:bottom}}
+.museumPage .columns{display:grid;grid-template-columns:2.8fr 1fr 1fr .95fr;gap:2vw}
+.museumTitle h1{font:500 clamp(25px,3.1vw,64px)/1.25 var(--show);letter-spacing:.01em}
+.museumTitle p{font:italic clamp(18px,1.8vw,36px)/1.5 Georgia,serif;color:#526276;margin:6px 0 24px}
+.museumPage a{text-decoration:none}
+.museumPage .walkTo{display:inline-flex;align-items:center;gap:24px;font-size:15px;border-bottom:1px solid #8f969b;min-height:44px}
 .walkTo span{font:24px Georgia;transition:transform .3s}
 .walkTo:hover span{transform:translateX(6px)}
-.romPage nav h2{font:600 16px/2 var(--show);margin-bottom:10px}
-#view .romPage nav button,.romPage nav a{display:flex;align-items:center;gap:10px;border:none;padding:0;background:transparent;font:14px/1.4 var(--zh);color:#465462;min-height:42px}
-.romPage nav i{font:italic 13px Georgia;color:#986044}
-#view .romPage a:hover,#view .romPage button:hover{color:#ac5030}
+.museumPage nav h2{font:600 16px/2 var(--show);margin-bottom:10px}
+#view .museumPage nav button,.museumPage nav a{display:flex;align-items:center;gap:10px;border:none;padding:0;background:transparent;font:14px/1.4 var(--zh);color:#465462;min-height:42px}
+.museumPage nav i{font:italic 13px Georgia;color:#986044}
+#view .museumPage a:hover,#view .museumPage button:hover{color:#ac5030}
 .imprint{display:flex;justify-content:space-between;font:italic 15px Georgia;color:#49566a;margin-top:5svh}
-#detailsROM{width:min(500px,92vw);max-height:80svh;background:var(--bg);border:none;border-radius:14px;color:var(--ink);padding:32px;font-size:15px}
-#detailsROM::backdrop{background:#1d304859;backdrop-filter:blur(7px)}
-#detailsROM h2{font:24px var(--show);margin:8px 0 24px}
-#detailsROM button{float:right;background:none;border:none;width:44px;height:44px;font-size:24px}
-#detailsROM dt,#detailsROM p,#detailsROM a{display:block;margin-top:14px}
-#detailsROM dt{font-weight:bold}
-body[data-rom=map] #view .tour{max-width:1090px;padding:3vh var(--pad)}
-body[data-rom=map] .step h3{font:500 20px var(--show)}
-body[data-rom=map] .step .num{background:none!important;border:none!important;font-style:italic!important}
-body[data-rom=map] .tour .pick{background:none;padding:0;display:flex;gap:22px}
-body[data-rom=map] #view .pick button{background:transparent;color:var(--soft);border-radius:0;font-size:14px}
-body[data-rom=map] #view .pick button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px}
-body[data-rom=piece] .work{display:grid;grid-template-columns:1.08fr 1fr;gap:5vw;padding:4vh var(--pad) 7vh;align-items:start}
-body[data-rom=piece] .work .wrap{padding:0}
-body[data-rom=piece] #view .pic{background:none;padding:0;position:sticky;top:24px}
-body[data-rom=piece] .pic img{width:100%;height:auto;max-height:72svh;object-fit:contain}
-body[data-rom=piece] .cred{font-size:11px}
-body[data-rom=piece] #view .work h1{margin:0;font:500 clamp(27px,3vw,54px)/1.3 var(--show)}
-body[data-rom=piece] .sub{font:italic 21px/1.4 Georgia;color:var(--soft)}
-body[data-rom=piece] .room,body[data-rom=piece] .meta{font:14px/1.7 var(--zh)}
-body[data-rom=piece] #view .look{padding:0;background:none;color:#915537;margin:22px 0}
-body[data-rom=piece] .look b{font:500 19px/1.6 var(--show)}
+#visitInfo{width:min(500px,92vw);max-height:80svh;background:var(--bg);border:none;border-radius:14px;color:var(--ink);padding:32px;font-size:15px}
+#visitInfo::backdrop{background:#1d304859;backdrop-filter:blur(7px)}
+#visitInfo h2{font:24px var(--show);margin:8px 0 24px}
+#visitInfo button{float:right;background:none;border:none;width:44px;height:44px;font-size:24px}
+#visitInfo dt,#visitInfo p,#visitInfo a{display:block;margin-top:14px}
+#visitInfo dt{font-weight:bold}
+body[data-page=map] #view .tour{max-width:1090px;padding:3vh var(--pad)}
+body[data-page=map] .step h3{font:500 20px var(--show)}
+body[data-page=map] .step .num{background:none!important;border:none!important;font-style:italic!important}
+body[data-page=map] .tour .pick{background:none;padding:0;display:flex;gap:22px}
+body[data-page=map] #view .pick button{background:transparent;color:var(--soft);border-radius:0;font-size:14px}
+body[data-page=map] #view .pick button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px}
+body[data-page=piece] .work{display:grid;grid-template-columns:1.08fr 1fr;gap:5vw;padding:4vh var(--pad) 7vh;align-items:start}
+body[data-page=piece] .work .wrap{padding:0}
+body[data-page=piece] #view .pic{background:none;padding:0;position:sticky;top:24px}
+body[data-page=piece] .pic img{width:100%;height:auto;max-height:72svh;object-fit:contain}
+body[data-page=piece] .cred{font-size:11px}
+body[data-page=piece] #view .work h1{margin:0;font:500 clamp(27px,3vw,54px)/1.3 var(--show)}
+body[data-page=piece] .sub{font:italic 21px/1.4 Georgia;color:var(--soft)}
+body[data-page=piece] .room,body[data-page=piece] .meta{font:14px/1.7 var(--zh)}
+body[data-page=piece] #view .look{padding:0;background:none;color:#915537;margin:22px 0}
+body[data-page=piece] .look b{font:500 19px/1.6 var(--show)}
 .languages{display:flex;align-items:center;gap:20px;font-size:14px}
 #view .languages button{padding:0;background:none;border:0;border-radius:0;min-height:44px;color:var(--soft)}
 #view .languages button[aria-pressed=true]{box-shadow:inset 0 -1px;color:var(--ink)}
 .languages a{margin-left:auto;text-decoration:none}
-body[data-rom=piece] .hear{display:block;margin-top:14px}
-body[data-rom=piece] #view .hear button{font-size:14px;font-weight:400;min-height:44px;padding:0 18px;border:none;background:var(--ink);color:white}
-body[data-rom=piece] .hear button:before{content:"▶　"}
-body[data-rom=piece] .hear button.on:before{content:"Ⅱ　"}
-body[data-rom=piece] .hear small{display:inline;margin-left:16px}
-body[data-rom=piece] .duo>div{display:block}
-body[data-rom=piece] .duo p{font:16px/1.95 var(--zh);padding:0;border:none}
+body[data-page=piece] .hear{display:block;margin-top:14px}
+body[data-page=piece] #view .hear button{font-size:14px;font-weight:400;min-height:44px;padding:0 18px;border:none;background:var(--ink);color:white}
+body[data-page=piece] .hear button:before{content:"▶　"}
+body[data-page=piece] .hear button.on:before{content:"Ⅱ　"}
+body[data-page=piece] .hear small{display:inline;margin-left:16px}
+body[data-page=piece] .duo>div{display:block}
+body[data-page=piece] .duo p{font:16px/1.95 var(--zh);padding:0;border:none}
 .work[data-lang=zh] :is(.duo,.room,.look) [lang=en],.work[data-lang=zh] #h-en,.work[data-lang=en] :is(.duo p:not([lang]),.look b,#h-zh){display:none}
 @media(max-width:900px){
-body[data-m=rom]{padding:3svh 3.5vw}
-.romPage{padding-top:3svh;min-height:calc(94svh - 68px);padding-bottom:32svh}
-.romPage .columns{grid-template-columns:1fr 1fr 1fr;gap:20px 8px}
-.romTitle{grid-column:1/-1}
-.romTitle h1{font-size:clamp(24px,7vw,40px)}
-.romTitle p{margin:4px 0 6px}
-.romPage nav h2{margin:0;font-size:15px}
-.romPage nav i{font-size:11px}
-#view .romPage nav button,.romPage nav a{font-size:13px;gap:5px;min-height:44px}
+body[data-page]:not([data-page=""]){padding:3svh 3.5vw}
+.museumPage{padding-top:3svh;min-height:calc(94svh - 68px);padding-bottom:32svh}
+.museumPage .columns{grid-template-columns:1fr 1fr 1fr;gap:20px 8px}
+.museumTitle{grid-column:1/-1}
+.museumTitle h1{font-size:clamp(24px,7vw,40px)}
+.museumTitle p{margin:4px 0 6px}
+.museumPage nav h2{margin:0;font-size:15px}
+.museumPage nav i{font-size:11px}
+#view .museumPage nav button,.museumPage nav a{font-size:13px;gap:5px;min-height:44px}
 .imprint{font-size:12px;margin-top:3svh}
-.seaEdge{height:36%;background-position:66% center}
-body[data-rom=piece] .work{display:block;padding-top:12px}
-body[data-rom=piece] #view .pic{position:static;margin-bottom:20px}
-body[data-rom=piece] .pic img{max-height:36svh}
+.galleryEdge{height:36%;background-position:center var(--gallery-y)}
+body[data-page=piece] .work{display:block;padding-top:12px}
+body[data-page=piece] #view .pic{position:static;margin-bottom:20px}
+body[data-page=piece] .pic img{max-height:36svh}
 }
-@media(max-width:380px){.romPage nav i{display:none}.romPage .columns{grid-template-columns:1.2fr 1fr 1fr}}
-@media(prefers-reduced-motion:reduce){.seaEdge{animation:none}}
-body[data-rom=piece] figure img{cursor:zoom-in}
-#romZoom{padding:0;border:0;background:none;width:95vw;max-width:none;max-height:none}
-#romZoom::backdrop{background:#10141aef}
-#romZoom img{margin:auto;max-height:90svh;width:100%;object-fit:contain}
-#view #romZoom button{position:fixed;top:15px;right:15px;border:0;width:44px;height:44px;background:#fff;color:#222;font-size:22px}
-body[data-rom=piece] .pic{position:relative}
+@media(max-width:380px){.museumPage nav i{display:none}.museumPage .columns{grid-template-columns:1.2fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.galleryEdge{animation:none}}
+body[data-page=piece] figure img{cursor:zoom-in}
+#artDialog{padding:0;border:0;background:none;width:95vw;max-width:none;max-height:none}
+#artDialog::backdrop{background:#10141aef}
+#artDialog img{margin:auto;max-height:90svh;width:100%;object-fit:contain}
+#view #artDialog button{position:fixed;top:15px;right:15px;border:0;width:44px;height:44px;background:#fff;color:#222;font-size:22px}
+body[data-page=piece] .pic{position:relative}
 #view .pic .expand{position:absolute;top:8px;right:8px;border:none;background:#fffdf1eb;color:#253745;width:40px;height:40px;font-size:20px}
-body[data-rom=piece] #view .work{display:block;padding:0}
+body[data-page=piece] #view .work{display:block;padding:0}
 .pieceTop{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:3vw;padding:5svh var(--pad) 0}
-body[data-rom=piece] .room{margin:0;color:var(--ink);font-weight:500}
-body[data-rom=piece] #view .look{margin:14px 0 0}
-body[data-rom=piece] .look b{font-size:16px}
+body[data-page=piece] .room{margin:0;color:var(--ink);font-weight:500}
+body[data-page=piece] #view .look{margin:14px 0 0}
+body[data-page=piece] .look b{font-size:16px}
 .piecePlay .languages{margin-top:-10px;gap:12px}
-body[data-rom=piece] .work details{padding:0 var(--pad);margin:14px auto 0;scroll-margin-top:20px}
-body[data-rom=piece] summary{font-size:14px;cursor:pointer;list-style:none;line-height:44px;width:max-content}
-body[data-rom=piece] summary:after{content:"　＋"}
-body[data-rom=piece] details[open] summary:after{content:"　−"}
-body[data-rom=piece] .duo{max-width:640px;margin:18px auto 40px;gap:16px}
+body[data-page=piece] .work details{padding:0 var(--pad);margin:14px auto 0;scroll-margin-top:20px}
+body[data-page=piece] summary{font-size:14px;cursor:pointer;list-style:none;line-height:44px;width:max-content}
+body[data-page=piece] summary:after{content:"　＋"}
+body[data-page=piece] details[open] summary:after{content:"　−"}
+body[data-page=piece] .duo{max-width:640px;margin:18px auto 40px;gap:16px}
 .artStage{position:relative;isolation:isolate;padding:22px 0 32px}
-.artStage .seaEdge{height:94%;mask-image:linear-gradient(transparent,#000 85%);opacity:.8}
-body[data-rom=piece] #view .artStage .pic{position:relative;top:auto;margin:auto;width:fit-content;max-width:90%;background:#fffdf7;padding:8px;box-shadow:0 10px 34px #1e293844;border-radius:5px}
-body[data-rom=piece] .artStage .pic img{max-height:47svh;width:auto;max-width:100%}
-body[data-rom=piece] .artStage .pic svg{width:min(68vw,550px)}
+.artStage .galleryEdge{height:94%;mask-image:linear-gradient(transparent,#000 85%);opacity:.8}
+body[data-page=piece] #view .artStage .pic{position:relative;top:auto;margin:auto;width:fit-content;max-width:90%;background:#fffdf7;padding:8px;box-shadow:0 10px 34px #1e293844;border-radius:5px}
+body[data-page=piece] .artStage .pic img{max-height:47svh;width:auto;max-width:100%}
+body[data-page=piece] .artStage .pic svg{width:min(68vw,550px)}
 .artStage .cred{padding:6px 4px 0}
-body[data-rom=piece] .work>.turn{margin:0;padding:12px var(--pad);font-size:15px}
-body[data-rom=piece] .turn a{font-weight:400;border:none}
-body[data-rom=piece] .work>.small{padding:0 var(--pad) 20px;margin:0!important}
+body[data-page=piece] .work>.turn{margin:0;padding:12px var(--pad);font-size:15px}
+body[data-page=piece] .turn a{font-weight:400;border:none}
+body[data-page=piece] .work>.small{padding:0 var(--pad) 20px;margin:0!important}
 @media(max-width:950px){
 .pieceTop{grid-template-columns:1fr 1fr;gap:18px;padding-top:16px}
 .pieceName{grid-column:1/-1}
 .piecePlay .languages{flex-wrap:wrap;gap:0 14px}
 .piecePlay .languages a{order:3;width:100%;font-size:13px;padding:6px 0}
-body[data-rom=piece] .hear{margin:4px 0 0}
-body[data-rom=piece] #view .hear button{font-size:13px;padding:0 10px}
-body[data-rom=piece] .hear small{margin-left:6px}
-body[data-rom=piece] .meta,body[data-rom=piece] .room{font-size:13px}
-body[data-rom=piece] .work details{margin-top:4px}
+body[data-page=piece] .hear{margin:4px 0 0}
+body[data-page=piece] #view .hear button{font-size:13px;padding:0 10px}
+body[data-page=piece] .hear small{margin-left:6px}
+body[data-page=piece] .meta,body[data-page=piece] .room{font-size:13px}
+body[data-page=piece] .work details{margin-top:4px}
 .artStage{padding:8px 0 36px}
-body[data-rom=piece] .artStage .pic img{max-height:42svh}
+body[data-page=piece] .artStage .pic img{max-height:42svh}
+}
+body[data-m=home]:not(.playing){padding-bottom:0}
+#scene .frame{background:#fbf9f2;color:#232e3b}
+#scene .sea:after{background:linear-gradient(transparent 74%,#fbf9f244 86%,#fbf9f2)}
+.lobby{display:flex;align-items:center;gap:3vw;padding:3% 5% 5%;position:relative}
+.lobby>div{margin-right:auto}
+#scene .lobby h1{font:normal clamp(58px,7vw,110px)/1.1 Georgia,serif;letter-spacing:-.055em;padding:0}
+.chooser{display:flex;align-items:center;position:relative;width:min(270px,40%);border-bottom:1px solid #978e81}
+.chooser select{appearance:none;background:none;border:none;color:inherit;width:100%;font:16px var(--zh);cursor:pointer;padding:14px 22px 14px 0}
+.chooser span{position:absolute;right:0;pointer-events:none;font:22px Georgia}
+#scene #about{position:absolute;bottom:0;right:12px;width:44px;font-size:18px;color:#626875}
+#sources{max-width:min(90vw,560px);max-height:80svh;border:0;border-radius:14px;background:#fbf9f2;padding:24px}
+#sources button{float:right;border:none;background:none;width:44px;height:44px;font-size:24px}
+#sources::backdrop{background:#192a3488}
+body[data-page=piece] .artStage{height:clamp(320px,51svh,680px);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:18px var(--pad)}
+.artStage .galleryEdge{height:100%;opacity:1;mask-image:linear-gradient(transparent,#000 34%)}
+.artStage:before{content:'';position:absolute;inset:70% 0 0;background:linear-gradient(transparent,#0a152777);z-index:0;pointer-events:none}
+.artStage>span{font-size:12px;color:white;position:relative;text-shadow:0 1px 5px #111}
+#view .artStage .inspect{position:relative;border:0;background:#fbf9f2;color:#232e3b;font-size:14px;padding:0 18px;min-height:44px}
+body[data-page=piece] #view #artDialog .pic{overflow:visible;max-width:100%;padding:10px;background:#fbf9f2}
+body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
+#artDialog svg{width:min(75vw,650px)}
+@media(max-width:720px){
+ .lobby{display:block;padding:24px 7% 58px}
+ .chooser{width:100%;margin-top:26px}
+ #scene .sea{aspect-ratio:1.38}
+ body[data-page=piece] .artStage{height:43svh}
 }
 </style>
 </head>
 <body data-m="home">
 <header id="bar" hidden><button id="back" type="button">返回</button><button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 播放钢琴</button><span id="where" class="small"></span></header>
 <main id="app">
- <div id="home"><div id="scene" aria-label="馆藏选读">
+ <div id="home"><div id="scene" aria-label="XYLab Museum">
  <div class="frame">
   <div class="sea"><button id="shuffle" type="button" aria-label="随机切换背景"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h4c5 0 7 12 12 12h4m-4-4 4 4-4 4M2 18h4c2 0 3-2 4-4m4-5c1-2 2-3 4-3h4m-4-4 4 4-4 4"/></svg>换景</button><span id="painting" aria-live="polite">余晖 · XYLab</span><canvas id="sky" aria-hidden="true"></canvas>
    <button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 播放钢琴</button><button id="motion" aria-label="暂停动画">Ⅱ</button>
   </div>
-  <div class="folio">
-   <div class="identity"><small>XYLAB　 /　 TORONTO</small><div>Museum</div>
-    <button id="browse">展馆与路线　↓</button>
-   </div>
-   <div class="slip"><a id="read" href="#ago-renoir">
-    <img id="land" src="img/renoir.jpg" alt="">
-    <div id="paper"><small id="edition"></small><h2 id="title"></h2>
-     <div id="words" aria-hidden="true"></div><span id="listen">阅读与聆听 ↗</span>
-    </div>
-   </a></div>
+  <div class="lobby">
+   <div><small>XYLAB　 /　 MUSEUM GUIDE</small><h1>Museum</h1></div>
+   <label class="chooser"><select id="museumPicker" aria-label="选择博物馆"><option value="" disabled selected>选择博物馆</option></select><span aria-hidden="true">⌄</span></label>
+   <button id="about" aria-label="关于与图片来源">ⓘ</button>
   </div>
-  <div class="controls"><button id="lang">English</button><span>馆藏选读</span><button id="nextArt">换一张　→</button></div>
  </div>
-</div>
-<div class="wrap" id="directory" tabindex="-1">
-
-  <header class="mast"><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 30V15a14 14 0 0 1 28 0v15M7 30V15a9 9 0 0 1 18 0v15M12 30V15a4 4 0 0 1 8 0v15"/></svg>XYLab Museum</span><span class="guide"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 17v-5a10 10 0 0 1 20 0v5M2 13h5v8H4l-2-2zM22 13h-5v8h3l2-2z"/></svg>中英语音导览</span></header>
-  <div class="intro"><h1 lang="en" aria-label="多伦多博物馆 Toronto">Toronto<em>.</em></h1>
-  <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
-  <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜索博物馆" placeholder="搜索博物馆 · AGO / ROM"></label></div>
-  <p id="none" role="status" hidden></p>
-  <div class="tiles" id="tiles">
-   <a class="tile t-ago" href="#ago" data-id="ago"><div class="ph" role="img" aria-label="AGO 的木结构长廊"></div><div class="cap"><b>安大略美术馆</b><span lang="en">Art Gallery of Ontario (AGO)</span></div></a>
-   <a class="tile t-rom" href="#rom" data-id="rom"><div class="ph" role="img" aria-label="ROM 的巴洛龙骨架剪影"></div><div class="cap"><b>皇家安大略博物馆</b><span lang="en">Royal Ontario Museum (ROM)</span></div></a>
-  </div>
-  <h2>Selected Works</h2><div id="artGrid"></div><footer class="small" id="credits">
+ </div>
+ <dialog id="sources"><form method="dialog"><button aria-label="关闭">×</button></form><footer class="small" id="credits">
    <p>个人做的非官方导览，和两座博物馆没有关系。<span lang="en">An unofficial personal guide, not affiliated with either museum.</span></p>
    <details><summary>图片来源与授权</summary><p>动态背景 · 莫奈作品来自芝加哥艺术博物馆开放馆藏，按屏幕裁切，叠加动画。下列链接可查看原作。</p><ul><li><a href="https://www.artic.edu/artworks/16568">睡莲</a></li><li><a href="https://www.artic.edu/artworks/14620">普尔维尔的悬崖漫步</a></li><li><a href="https://www.artic.edu/artworks/14598">圣阿德雷斯的海滩</a></li><li><a href="https://www.artic.edu/artworks/64818">夏末的麦垛</a></li></ul><p><b>图片来自 <span lang="en">Wikimedia Commons</span>，有裁切和缩小</b></p>
    <ul>
@@ -466,7 +475,7 @@ body[data-rom=piece] .artStage .pic img{max-height:42svh}
     <li>弥勒佛会图、彩棺：Daderot，<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
     <li>《沙图的塞纳河》：雷诺阿，公有领域</li>
    </ul>
-  </details></footer></div>
+  </details></footer></dialog>
  </div>
  <div id="view" hidden></div>
 </main>
@@ -476,55 +485,9 @@ body[data-rom=piece] .artStage .pic img{max-height:42svh}
 </div>
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
-<script src="app.js?v=romfolio2"></script>
+<script src="app.js?v=galleries4"></script>
 <script>
-const addRouteLink=()=>{
- const name=document.querySelector('#view .name'), routes=document.querySelector('#p-all');
- if(!name||!routes||name.querySelector('.jump'))return;
- const button=document.createElement('button');
- button.className='jump';button.textContent='打开漫游地图 ↓';
- button.onclick=()=>{routes.closest('section').scrollIntoView();routes.focus({preventScroll:true})};
- name.append(button);
-};
-addRouteLink();addEventListener('hashchange',addRouteLink);
-</script><script>{
- const el=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)');
- const art=['renoir','maitreya','galleria','gordo','zu','djed'].map(id=>{
-  const m=GUIDE.find(m=>m.stops.some(s=>s.id===id)),s=m.stops.find(s=>s.id===id);
-  return {...s,code:m.code,link:'#'+m.id+'-'+id}
- });
- el('artGrid').innerHTML=art.map(a=>'<a class="print" href="'+a.link+'"><img loading="lazy" alt="" src="'+a.img+'"><span><small>'+a.code+'</small>'+a.zh+'</span></a>').join('');
- let index=0,language='zh',timer,busy=false;
- function draw(){
-  clearTimeout(timer);
-  const a=art[index],phrase=a.look[language],en=language==='en';
-  el('land').src=a.img;el('land').alt=a.alt;
-  el('land').style.objectPosition=a.id==='djed'?'50% 25%':'50% 45%';
-  el('edition').textContent=a.code+'  /  0'+(index+1)+' — 06';
-  el('title').textContent=en?a.zh:a.en;
-  el('read').href=a.link;el('listen').textContent=en?'Read & listen ↗':'阅读与聆听　↗';
-  el('read').ariaLabel=a.zh+' · '+phrase+' · '+el('listen').textContent;
-  el('lang').textContent=en?'中文':'English';
-  let n=calm.matches?phrase.length:0;
-  function type(){
-   el('words').textContent=phrase.slice(0,n);
-   if(n<phrase.length){n++;timer=setTimeout(type,n===1?350:en?48:138)}
-  }
-  type()
- }
- function turn(d){
-  if(busy)return;
-  busy=true;el('scene').classList.add('change');
-  setTimeout(()=>{index=(index+d+art.length)%art.length;draw();el('scene').classList.remove('change');busy=false},calm.matches?0:380)
- }
- el('nextArt').onclick=()=>turn(1);
- el('lang').onclick=()=>{language=language==='zh'?'en':'zh';draw()};
- el('browse').onclick=()=>{el('directory').focus({preventScroll:true});el('directory').scrollIntoView({behavior:calm.matches?'instant':'smooth'})};
- let x,y;
- el('scene').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
- el('scene').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-y)*2)turn(dx<0?1:-1)},{passive:true});
- draw();
-}
+document.getElementById('about').onclick=()=>document.getElementById('sources').showModal();
 {
 const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),control=document.getElementById('motion');
 const {sin,cos,PI,pow}=Math, tau=2*PI;

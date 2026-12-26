@@ -6,7 +6,7 @@ const zhTimes={"canoe": "1:16", "thunderbird": "1:14", "renoir": "1:02", "zu": "
 const speed=document.getElementById('speed');
 const rates={zh:1,en:1};
 speed.onchange=()=>{if(now){rates[now.l]=Number(speed.value);au.playbackRate=rates[now.l]}};
-const quick = {ago: false, rom: false};
+const quick = Object.create(null);
 const store = {};                               // path -> blob: URL, so sound and pictures survive a lost signal
 const url = p => store[p] || p;
 const clip = (m, s, l) => `audio/${m.id}-${s.id}-${l==="zh"?"zh-soft":l}.mp3`;
@@ -17,7 +17,7 @@ let scrollBack = 0;
 const jobs = {};
 function keep(m) {
   if (jobs[m.id]) return showKept(m);
-  const list = [m.hero,`img/${m.id}-promenade.webp`, ...m.stops.filter(s => s.img).map(s => s.img), ...m.stops.flatMap(s => [clip(m, s, 'zh'), clip(m, s, 'en')])];
+  const list = [m.hero,`img/${m.id}-promenade.webp`, ...m.stops.map(s=>backdrop(m,s)), ...m.stops.filter(s => s.img).map(s => s.img), ...m.stops.flatMap(s => [clip(m, s, 'zh'), clip(m, s, 'en')])];
   const job = jobs[m.id] = {list: [...new Set(list)], done: 0, failed: false, running: false};
   run(m, job);
 }
@@ -47,32 +47,10 @@ function showKept(m) {
 }
 addEventListener('online', () => { for (const m of G) if (jobs[m.id]?.failed) run(m, jobs[m.id]); });
 
-/* ---------- search ---------- */
-const norm = t => t.toLowerCase().replace(/[\s·・,，.。'’()（）-]/g, '');
-function search() {
-  const raw = $('q').value.trim(), q = norm(raw);
-  let hits = 0;
-  for (const t of document.querySelectorAll('.tile')) {
-    const m = G.find(x => x.id === t.dataset.id);
-    const words = raw.toLowerCase().split(/[^a-z]+/);
-    // Part of a name is enough; a longer phrase counts only if it holds a whole museum name ("大英博物馆" must not find ROM).
-    const ok = !q || words.includes(m.code.toLowerCase()) || [m.code, m.zh, m.en, ...m.alias].some(a => {
-      a = norm(a);
-      return a.includes(q) && q !== '馆' || (a.length > 5 && /馆|museum|gallery/.test(a) && q.includes(a));
-    });
-    t.hidden = !ok; hits += ok;
-  }
-  $('none').hidden = !!hits;
-  if (!hits) {
-    $('none').textContent = `「${raw}」还没有做进来。现在只有 AGO 和 ROM 这两座。`;
-  }
-}
-$('q').addEventListener('input', search);
-$('q').addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || e.isComposing) return;
-  const left = [...document.querySelectorAll('.tile')].filter(t => !t.hidden);
-  if (left.length === 1) location.hash = left[0].getAttribute('href'); else $('q').blur();
-});
+const picker=$('museumPicker');
+for(const m of G)picker.add(new Option(m.code+'　'+m.zh,m.id));
+picker.onchange=()=>{if(picker.value)location.hash=picker.value;picker.value=''};
+const backdrop=(m,s)=>s?.background||(!s&&m.background)||'img/'+m.id+'-'+(s?.id||'promenade')+'.webp';
 
 /* ---------- figures: each one helps you look, none copies the work ---------- */
 const FIG = {
@@ -124,6 +102,7 @@ const atlas = {
  }
 };
 function plan(m){
+ if(!atlas[m.id])return '';
  const spec=atlas[m.id], trail=spec[quick[m.id]?'quick':'all'], stops=route(m);
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const points=stops.map((s,i)=>{
@@ -133,7 +112,7 @@ function plan(m){
  const floors=m.levels.map(([,name],i)=>`<span class="floor" style="top:${spec.levels[i]/4.8}%">${name}</span>`).join('');
  const sparks=Array.from({length:18},(_,i)=>`<i style="left:${(i*37+7)%96}%;top:${(i*61+11)%95}%;animation-delay:-${i*.71}s"></i>`).join('');
  return `<div class="atlas" role="group" aria-label="${m.zh}，从下往上共${stops.length}站">
-  <img src="img/${m.id}-promenade.webp" alt="" fetchpriority="high">
+  <img src="${url(backdrop(m))}" alt="" fetchpriority="high">
   <div class="sunbeam"></div><div class="dust" aria-hidden="true">${sparks}</div>
   <svg class="track" aria-hidden="true" viewBox="0 0 360 480" fill="none" stroke-linecap="round">
    <path d="${trail}" stroke="#392614" stroke-width="5" opacity=".41"/>
@@ -156,42 +135,36 @@ function hours(m) {
   return `<p>${today ? '今天' : dayName(day[0])}开放</p><p class="now">${day[1]} – ${day[2]}</p>
    <ul class="days">${m.hours.map(h => `<li${h === day ? ' class="on"' : ''}><span>${dayName(h[0])}</span><span>${h[1]}–${h[2]}</span></li>`).join('')}</ul>`;
 }
-function romIndex(m){
- const links=m.stops.map((s,i)=>`<a href="#rom-${s.id}" title="${s.zh}"><i>0${i+1}</i>${atlas.rom.tags[s.id][2]}</a>`);
- view.innerHTML=`<article class="romPage">
- <div class="seaEdge" aria-hidden="true"></div>
+function museumIndex(m){
+ const links=m.stops.map((s,i)=>`<a href="#${m.id}-${s.id}" title="${s.zh}"><i>0${i+1}</i>${atlas[m.id]?.tags[s.id]?.[2]||s.zh}</a>`);
+ view.innerHTML=`<article class="museumPage">
+ <div class="galleryEdge" aria-hidden="true"></div>
  <div class="columns">
- <div class="romTitle"><h1>皇家安大略博物馆</h1><p lang="en">Royal Ontario Museum</p>
- <a class="walkTo" href="#rom-map">漫游地图 <span>⟶</span></a></div>
+ <div class="museumTitle"><h1>${m.zh}</h1><p lang="en">${m.en}</p>
+ <a class="walkTo" href="#${m.id}-map">漫游地图 <span>⟶</span></a></div>
  <nav><h2>展品导览</h2>${links.slice(0,3).join('')}</nav>
  <nav><h2 aria-hidden="true">　</h2>${links.slice(3).join('')}</nav>
  <nav class="visit"><h2>参观信息</h2><button data-info="times">开放时间</button><button data-info="place">到达方式</button><button data-info="tips">入馆须知</button></nav>
  </div>
- <div class="imprint"><span>Toronto, Canada</span><span>100 Queen’s Park</span></div>
- <dialog id="detailsROM" aria-labelledby="subject"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="subject"></h2><div id="infoBody"></div></dialog>
+ <div class="imprint"><span>${m.city||'Toronto, Canada'}</span><span>${m.addr}</span></div>
+ <dialog id="visitInfo" aria-labelledby="subject"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="subject"></h2><div id="infoBody"></div></dialog>
  </article>`;
  const info={
  times:hours(m)+'<p class="small">'+m.hoursNote+'</p>',
- place:`<p lang="en">${m.addr}</p><p>${m.addrNote}</p><a href="https://www.google.com/maps/search/?api=1&query=Royal+Ontario+Museum+Toronto" target="_blank" rel="noopener">打开地图 ↗</a>`,
+ place:`<p lang="en">${m.addr}</p><p>${m.addrNote}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.en+' '+m.addr)}" target="_blank" rel="noopener">打开地图 ↗</a>`,
  tips:`<ul>${m.warn.map(w=>'<li>'+w+'</li>').join('')}</ul><dl>${m.tips.map(t=>'<dt>'+t[0]+'</dt><dd>'+t[1]+'</dd>').join('')}</dl><p class="small">个人制作的非官方导览，讲解为原创，语音为电脑合成。展品位置以现场为准。</p>`};
  view.querySelectorAll('[data-info]').forEach(btn=>btn.onclick=()=>{
  $('subject').textContent=btn.textContent;
  $('infoBody').innerHTML=info[btn.dataset.info];
- $('detailsROM').showModal();$('detailsROM').scrollTop=0;
+ $('visitInfo').showModal();$('visitInfo').scrollTop=0;
  });
- $('detailsROM').onclick=e=>{if(e.target===$('detailsROM')&&!e.target.matches(':hover'))$('detailsROM').close()};
+ $('visitInfo').onclick=e=>{if(e.target===$('visitInfo')&&!e.target.matches(':hover'))$('visitInfo').close()};
  keep(m);
 }
 
 function museum(m) {
-  if(m.id==='rom' && location.hash!=='#rom-map')return romIndex(m);
-
-  view.innerHTML = `<div class="hero"><img src="${url(m.hero)}" alt="${m.heroAlt}"></div><div class="ribs"></div>
-  <div class="wrap name"><h1>${m.zh}</h1><p lang="en">${m.en}</p><p class="q">${m.line.zh}<br><span lang="en" class="small">${m.line.en}</span></p></div>
-  <section class="facts"><div class="wrap">${hours(m)}<p class="small">${m.hoursNote}</p>
-   <ul class="warn">${m.warn.map(w => `<li>${w}</li>`).join('')}</ul>
-   <p style="margin-top:18px"><b lang="en">${m.addr}</b><br>${m.addrNote}</p></div></section>
-  <section class="wrap tour"><div class="mapHead"><h2>漫游地图</h2><small>${m.code}　/　WALK</small></div>
+  if(location.hash!=='#'+m.id+'-map')return museumIndex(m);
+  view.innerHTML=`<section class="wrap tour"><div class="mapHead"><h2>漫游地图</h2><small>${m.code}　/　WALK</small></div>
    <div class="pick"><button type="button" id="p-all">全程 · ${m.stops.length} 站 约90分钟</button><button type="button" id="p-quick">精选 · ${m.quick.length} 站 约40分钟</button></div>
    <div class="spread"><div class="sheet">
    <div id="plan"></div>
@@ -199,9 +172,7 @@ function museum(m) {
    <p class="small">插画示意，按编号从下往上逛。馆内请以现场指引为准。</p>
    <div id="kept" data-id="${m.id}" class="small" role="status"><p></p><button type="button" hidden style="min-height:44px;border:1px solid;background:none;padding:0 16px;margin:6px 0">接着存</button></div>
    </div><ol class="steps" id="steps"></ol></div></section>
-  <section class="wrap"><h2>进门之前</h2><dl class="tips">${m.tips.map(t => `<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('')}</dl></section>
-  <div class="wrap small"><p>这是个人做的导览，不是 ${m.code} 官方产品。讲解是原创的，语音是电脑合成的。展品会换位置，以现场为准。</p></div>`;
-  if(m.id==='rom')view.replaceChildren(view.querySelector('.tour'));
+`;
   const draw = () => {
     $('p-all').setAttribute('aria-pressed', !quick[m.id]); $('p-quick').setAttribute('aria-pressed', quick[m.id]);
     $('plan').innerHTML = plan(m);
@@ -233,19 +204,18 @@ function work(m, s) {
   for (const l of ['zh', 'en']) $('h-' + l).onclick = () => {
     if (now && now.s === s && now.l === l) toggle(); else start(m, s, l);
   };
-  if(m.id==='rom'){
+  {
     const article=view.querySelector('.work'), text=article.querySelector('.wrap');
     const figure=article.querySelector('figure'),credit=text.querySelector('.cred');
     if(credit)figure.append(credit);
-    if(s.img){
-      figure.insertAdjacentHTML('beforeend','<button class="expand" aria-label="放大展品">⤢</button><dialog id="romZoom"><button aria-label="关闭">×</button></dialog>');
-      const photo=figure.querySelector('img'),zoom=$('romZoom');
-      zoom.append(photo.cloneNode());
-      figure.querySelector('.expand').onclick=photo.onclick=()=>zoom.showModal();
-      zoom.onclick=()=>zoom.close();
-    }
+    const zoom=document.createElement('dialog');
+    zoom.id='artDialog';zoom.innerHTML='<button aria-label="关闭">×</button>';
+    zoom.append(figure);
+    const inspect=document.createElement('button');
+    inspect.className='inspect';inspect.textContent=s.img?'查看原图 ↗':'查看示意图 ↗';
+    inspect.onclick=()=>zoom.showModal();zoom.onclick=()=>zoom.close();
     const tabs=document.createElement('div');tabs.className='languages';
-    tabs.innerHTML='<button data-lang="zh">中文</button><button data-lang="en">English</button><a href="#rom-map">漫游地图 ↗</a>';
+    tabs.innerHTML=`<button data-lang="zh">中文</button><button data-lang="en">English</button><a href="#${m.id}-map">漫游地图 ↗</a>`;
     text.insertBefore(tabs,text.querySelector('.hear'));
     function read(lang){
       article.dataset.lang=lang;
@@ -262,8 +232,9 @@ function work(m, s) {
     more.append(text.querySelector('.duo'));
     if(text.querySelector('.note:not(#err)'))more.append(text.querySelector('.note:not(#err)'));
     const top=group('pieceTop',group('pieceName','h1','.sub','.look'),group('pieceFacts','.room','.meta'),group('piecePlay',tabs,'.hear','#err'));
-    const edge=document.createElement('div');edge.className='seaEdge';
-    const stage=group('artStage',edge,figure);
+    const edge=document.createElement('div');edge.className='galleryEdge';
+    const caption=document.createElement('span');caption.textContent='展品意象 · AI 插画';
+    const stage=group('artStage',edge,caption,inspect,zoom);
     const turn=text.querySelector('.turn');
     article.replaceChildren(top,more,stage,turn,...text.children);
     more.addEventListener('toggle',()=>{if(more.open)more.scrollIntoView({block:'start'})});
@@ -310,19 +281,23 @@ let last = '',fromMap=false;
 function show() {
   const [id, ...rest] = location.hash.slice(1).split('-'), m = G.find(x => x.id === id), s = m?.stops.find(x => x.id === rest.join('-'));
   const key = m ? (s ? 'work' : 'museum') : 'home';
-  if(key==='work' && last!=='work'){fromMap=document.body.dataset.rom==='map';scrollBack=last==='museum'?scrollY:0}
-  document.body.dataset.rom=id==='rom'?(s?'piece':location.hash==='#rom-map'?'map':'index'):'';
-  if(id==='rom')document.body.style.setProperty('--vista',$('scene').style.getPropertyValue('--picture')||'url(coast.webp)');
+  if(key==='work' && last!=='work'){fromMap=document.body.dataset.page==='map';scrollBack=last==='museum'?scrollY:0}
+  document.body.dataset.page=m?(s?'piece':rest[0]==='map'?'map':'index'):'';
+  if(m){
+    document.body.style.setProperty('--vista','url("'+url(backdrop(m,s))+'")');
+    const y=s?({maitreya:32,moments:32,desert:44,parasaur:34,djed:30,thunderbird:40}[s.id]||51):(m.id==='ago'?13:51);
+    document.body.style.setProperty('--gallery-y',y+'%');
+  }
   document.body.dataset.m = m ? m.id : 'home';
   home.hidden = !!m; view.hidden = !m; $('bar').hidden = !m;
   if (m) { $('where').textContent = s ? `${m.code}，第 ${(route(m).includes(s)?route(m):m.stops).indexOf(s) + 1} 件` : m.code; s ? work(m, s) : museum(m); }
   scrollTo(0, last === 'work' && key === 'museum' ? scrollBack : 0);
-  if (id !== 'rom' && key === 'museum' && rest.join('-') === 'map' && last !== 'work') {
-    document.querySelector('.tour').scrollIntoView();
-  }
   last = key; paint();
 }
-$('back').onclick = () => { const h = location.hash.slice(1); if(h==='rom-map'){location.hash='rom';return}if(h.startsWith('rom-')&&fromMap){location.hash='rom-map';return}location.hash = h.includes('-') && !h.endsWith('-map') ? h.split('-')[0] : ''; };
+$('back').onclick=()=>{
+ const [id,part]=location.hash.slice(1).split('-');
+ location.hash=!part?'':part==='map'?id:fromMap?id+'-map':id;
+};
 addEventListener('hashchange', show);
 show();
 }
