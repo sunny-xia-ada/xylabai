@@ -263,6 +263,11 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 #scene .piano[aria-pressed=true],#bar .piano[aria-pressed=true]{background:#182e42d9;color:white}
 #bar{position:sticky;top:0;z-index:4;background:var(--bg)}
 #where{font-size:12px;padding-right:3px}
+.sea.monet{background-size:cover;background-position:50% var(--focal)}
+.veil{position:absolute;inset:0;pointer-events:none}
+#scene #shuffle{position:absolute;z-index:1;right:65px;top:12px;border-radius:24px;background:#ffffffcb;color:#192a34;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:13px;backdrop-filter:blur(10px)}
+#painting{position:absolute;z-index:1;bottom:0;left:5%;font:12px/1.7 var(--zh);color:#434142;text-shadow:0 1px 4px white;pointer-events:none}
+@media(max-width:760px){.folio{padding-top:18px}#painting{left:6%;font-size:11px}}
 </style>
 </head>
 <body data-m="home">
@@ -270,7 +275,7 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 <main id="app">
  <div id="home"><div id="scene" aria-label="馆藏选读">
  <div class="frame">
-  <div class="sea"><canvas id="sky" aria-hidden="true"></canvas>
+  <div class="sea"><button id="shuffle" type="button" aria-label="随机切换背景"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h4c5 0 7 12 12 12h4m-4-4 4 4-4 4M2 18h4c2 0 3-2 4-4m4-5c1-2 2-3 4-3h4m-4-4 4 4-4 4"/></svg>换景</button><span id="painting" aria-live="polite">余晖 · XYLab</span><canvas id="sky" aria-hidden="true"></canvas>
    <button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 播放钢琴</button><button id="motion" aria-label="暂停动画">Ⅱ</button>
   </div>
   <div class="folio">
@@ -300,7 +305,7 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
   </div>
   <h2>Selected Works</h2><div id="artGrid"></div><footer class="small" id="credits">
    <p>个人做的非官方导览，和两座博物馆没有关系。<span lang="en">An unofficial personal guide, not affiliated with either museum.</span></p>
-   <details><summary>图片来源与授权</summary><p><b>图片来自 <span lang="en">Wikimedia Commons</span>，有裁切和缩小</b></p>
+   <details><summary>图片来源与授权</summary><p>动态背景 · 莫奈作品来自芝加哥艺术博物馆开放馆藏，按屏幕裁切，叠加动画。下列链接可查看原作。</p><ul><li><a href="https://www.artic.edu/artworks/16568">睡莲</a></li><li><a href="https://www.artic.edu/artworks/14620">普尔维尔的悬崖漫步</a></li><li><a href="https://www.artic.edu/artworks/14598">圣阿德雷斯的海滩</a></li><li><a href="https://www.artic.edu/artworks/64818">夏末的麦垛</a></li></ul><p><b>图片来自 <span lang="en">Wikimedia Commons</span>，有裁切和缩小</b></p>
    <ul>
     <li>意大利长廊：bobistraveling，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
     <li>巴洛龙“戈多”：KristyVan，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
@@ -430,13 +435,79 @@ function water(t){
  }
  ctx.restore()
 }
+const scene=document.getElementById('scene'),sea=canvas.parentNode,shuffle=document.getElementById('shuffle'),label=document.getElementById('painting');
+const works=[
+ [0,'余晖 · XYLab',50],
+ [16568,'莫奈 · 睡莲  1906',65],
+ [14620,'莫奈 · 普尔维尔的悬崖漫步  1882',39],
+ [14598,'莫奈 · 圣阿德雷斯的海滩  1867',61],
+ [64818,'莫奈 · 夏末的麦垛  1890–91',48]
+];
+let setting=0,bag=[1,2,3,4];
+function applyScene(i){
+ const [num,name,pos]=works[i];
+ setting=i;label.textContent=name;
+ scene.style.setProperty('--picture','url('+(num?'monet-'+num:'coast')+'.webp)');
+ sea.classList.toggle('monet',!!num);sea.style.setProperty('--focal',pos+'%');
+ draw();
+}
+shuffle.onclick=async()=>{
+ if(shuffle.disabled)return;
+ if(!bag.length)bag=[0,1,2,3,4];
+ const choices=bag.filter(n=>n!==setting),i=choices[Math.floor(Math.random()*choices.length)];
+ shuffle.disabled=true;
+ const img=new Image();
+ img.src=works[i][0]?'monet-'+works[i][0]+'.webp':'coast.webp';
+ try{
+  await img.decode();
+  const veil=document.createElement('div');
+  veil.className='veil';veil.style.background=getComputedStyle(sea).background;
+  sea.prepend(veil);applyScene(i);bag.splice(bag.indexOf(i),1);
+  if(!paused&&veil.animate)await veil.animate([{opacity:1},{opacity:0}],{duration:640,easing:'ease-out'}).finished.catch(()=>{});
+  veil.remove()
+ }catch{label.textContent='图片加载失败，请再试一次'}
+ finally{shuffle.disabled=false}
+};
+function garden(t){
+ ctx.save();
+ if(setting===1){
+  for(let i=0;i<8;i++){
+   const p=(t*.23+i*.371)%1;
+   ctx.strokeStyle='rgba(224,247,255,'+(.46*sin(p*PI))+')';
+   ctx.lineWidth=1.1;
+   ctx.beginPath();ctx.ellipse(w*(.12+i*.387% .78),h*(.28+i*.217% .53),h*(.02+p*.16),h*(.005+p*.037),0,0,tau);ctx.stroke()
+  }
+ }
+ for(let i=0;i<64;i++){
+  const d=.15+(i*.734)%1, x=((i*.733+t*.009*d)%1)*w,y=h*(.22+.68*((i*.517)%1)+.045*sin(i+t*d));
+  ctx.globalAlpha=.78*pow(.5+.5*sin(t*2+i),3);
+  ctx.fillStyle='#fff3bc';ctx.beginPath();ctx.arc(x,y,d*2.3,0,tau);ctx.fill()
+ }
+ for(let i=0;i<4;i++){
+  const p=(i*.28+t*(.035+i*.008))%1,z=.38+.62*(.5+.5*sin(p*tau+i));
+  const r=h*.046*z;
+  ctx.save();ctx.translate((p*1.18-.09)*w,h*(.46+.19*sin(p*10+i*8)+.06*cos(t*2+i)));
+  ctx.rotate(.4*cos(10*p+i));ctx.globalAlpha=.9;
+  const a=sin(t*13+i)*1.15;
+  for(const side of [-1,1]){
+   ctx.save();ctx.scale(r,side*r*cos(a));ctx.transform(1,0,side*.42*sin(a),1,0,0);
+   ctx.fillStyle=setting===1?'#b9eafa':'#fff3d1';ctx.strokeStyle='#704d39';ctx.lineWidth=.05;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(.4,-.1,.91,1,.45,1.04);ctx.bezierCurveTo(.14,1.04,-.13,.81,-.22,.61);ctx.bezierCurveTo(-.65,.66,-.64,.02,0,0);ctx.fill();ctx.stroke();ctx.restore()
+  }
+  ctx.fillStyle='#483627';ctx.fillRect(-r*.42,-r*.05,r*.8,r*.1);ctx.restore()
+ }
+ ctx.restore()
+}
+
 function draw(){
  if(!w||!h)return;
- ctx.clearRect(0,0,w,h);water(clock);
+ ctx.clearRect(0,0,w,h);
+ if(setting===1||setting===4){garden(clock);return}
+ if(!setting)water(clock);
  for(let i=0;i<8;i++){
   const p=(clock/(i<4?15+i:8+i*.58)+[.22,.32,.39,.7,.85,.38,.15,.02][i])%1;
   const depth=.5+.5*sin(tau*p-1.5+(i-5)*.56),near=i>=4;
-  const r=h*(near?.056+.105*depth:.013+.017*depth);
+  const r=(setting?.57:1)*h*(near?.056+.105*depth:.013+.017*depth);
   const y=h*(.32+.125*sin(6*p+i*3.91)+.095*cos(p*10+i)+.022*sin(2*clock+i));
   ctx.globalAlpha=near?1:.65;
   gull((1.18-1.36*p)*w,y,r,.8+.31*sin(6*p+i),.39*sin(clock*1.45+i)+.14,clock*(8.3+i*.41)+i,.16+.84*pow(.5+.5*sin(clock*2+i),2))
