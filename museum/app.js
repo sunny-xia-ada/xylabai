@@ -235,6 +235,30 @@ function work(m, s) {
     const edge=document.createElement('div');edge.className='galleryEdge';
     const caption=document.createElement('span');caption.textContent='展品意象 · AI 插画';
     const stage=group('artStage',edge,caption,inspect,zoom);
+    if(m.id==='ago'&&s.id==='moments'){
+      const photo=document.createElement('dialog');
+      photo.id='sitePhoto';photo.setAttribute('aria-label','被克制的瞬间 · AGO 现场实拍');
+      photo.innerHTML=`<form method="dialog"><button aria-label="关闭">×</button></form>
+        <div role="status">正在加载现场照片…</div>
+        <img hidden referrerpolicy="no-referrer" alt="AGO 门前，艺术家 Thomas J Price 站在双手插袋的青铜雕像旁">
+        <p>艺术家 Thomas J Price 与作品同框<br>2025 年 7 月 30 日 · AGO 正门</p>
+        <a href="https://readfoyer.com/article/thomas-j-prices-moments-contained-ago" target="_blank" rel="noopener noreferrer">摄影 Leah Maghanoy © AGO　查看来源 ↗</a>`;
+      const img=photo.querySelector('img'),status=photo.querySelector('[role=status]');
+      const open=document.createElement('button');
+      open.className='inspect';open.textContent='查看实拍 ↗';open.setAttribute('aria-haspopup','dialog');
+      inspect.textContent='身高对比';
+      const actions=group('photoActions',inspect,open);
+      stage.append(actions,photo);
+      open.onclick=()=>{
+        photo.showModal();
+        if(!img.hidden)return;
+        status.textContent='正在加载现场照片…';
+        img.onload=()=>{status.hidden=true;img.hidden=false};
+        img.onerror=()=>{status.textContent='照片加载失败，可点击下方来源在 AGO 刊物中查看。'};
+        img.src='img/ago-moments-photo.webp';
+      };
+      photo.onclick=e=>{if(e.target===photo&&!photo.matches(':hover'))photo.close()};
+    }
     const turn=text.querySelector('.turn');
     article.replaceChildren(top,more,stage,turn,...text.children);
     more.addEventListener('toggle',()=>{if(more.open)more.scrollIntoView({block:'start'})});

@@ -448,6 +448,16 @@ body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
  #scene .sea{aspect-ratio:1.38}
  body[data-page=piece] .artStage{height:43svh}
 }
+.photoActions{display:flex;gap:8px;position:relative;align-items:center}
+#view .artStage .photoActions .inspect:first-child{background:#142031aa;color:white;padding:0 12px}
+#sitePhoto{border:0;background:#fbf9f2;color:#232e3b;padding:10px 10px 14px;border-radius:14px;max-width:92vw;max-height:94svh;text-align:center;font:14px/1.6 var(--zh)}
+#sitePhoto::backdrop{background:#10141aea}
+#sitePhoto img{height:min(72svh,122vw);width:auto;margin:auto;object-fit:contain;border-radius:6px}
+#sitePhoto p{margin:10px 0 4px}
+#sitePhoto a{font-size:12px;color:#465462}
+#sitePhoto [role=status]{max-width:300px;padding:60px 22px}
+#view #sitePhoto button{position:absolute;top:16px;right:16px;height:44px;width:44px;background:#fff;color:#222;font-size:24px;border:0}
+@media(max-width:480px){#view .artStage:has(.photoActions){flex-wrap:wrap;align-content:flex-end;gap:10px}#view .photoActions{margin-left:auto}#view .photoActions .inspect{padding:0 12px;font-size:13px}}
 </style>
 </head>
 <body data-m="home">
@@ -485,7 +495,7 @@ body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
 </div>
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
-<script src="app.js?v=galleries4"></script>
+<script src="app.js?v=photo5"></script>
 <script>
 document.getElementById('about').onclick=()=>document.getElementById('sources').showModal();
 {
