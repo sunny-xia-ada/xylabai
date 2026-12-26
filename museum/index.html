@@ -305,6 +305,122 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 .stop:before{content:"";position:absolute;bottom:75%;width:20cqw;height:16cqw}
 .stop:focus-visible .tag{outline:3px solid #153643;outline-offset:2px}
 @media(min-width:501px) and (max-width:899px){.tour .sheet{max-width:510px;margin:auto}}
+body[data-m=rom]{--bg:#fbf9f2;--ink:#232e3b;--acc:#354c66;--field:#eeeee9;--soft:#586673;--pad:clamp(20px,4vw,80px)}
+body[data-m=rom]:before{content:"";position:fixed;inset:-12%;background:var(--vista) center/cover;filter:blur(56px) saturate(.78);z-index:-1}
+body[data-m=rom]{padding:5svh 5vw}
+body[data-m=rom].playing{padding-bottom:150px}
+body[data-m=rom] #bar{border:none;padding:12px calc(var(--pad) - 10px);border-radius:16px 16px 0 0;position:relative;font-size:14px}
+body[data-m=rom] #back{font-weight:400}
+body[data-m=rom] #bar .piano:not([aria-pressed=true]){background:transparent}
+body[data-m=rom] #where{font:12px var(--en);letter-spacing:.15em}
+body[data-m=rom] #view{background:var(--bg);border-radius:0 0 16px 16px;min-height:calc(90svh - 68px);overflow:clip}
+.romPage{min-height:calc(90svh - 68px);position:relative;isolation:isolate;padding:6svh var(--pad) max(38svh,245px)}
+.seaEdge{position:absolute;inset:auto 0 0;height:53%;z-index:-1;background:var(--vista) center 62%/cover;mask-image:linear-gradient(transparent,#000 55%);animation:tide 18s ease-in-out infinite alternate}
+@keyframes tide{to{background-position:53% 68%;transform:scale(1.025);transform-origin:bottom}}
+.romPage .columns{display:grid;grid-template-columns:2.8fr 1fr 1fr .95fr;gap:2vw}
+.romTitle h1{font:500 clamp(25px,3.1vw,64px)/1.25 var(--show);letter-spacing:.01em}
+.romTitle p{font:italic clamp(18px,1.8vw,36px)/1.5 Georgia,serif;color:#526276;margin:6px 0 24px}
+.romPage a{text-decoration:none}
+.romPage .walkTo{display:inline-flex;align-items:center;gap:24px;font-size:15px;border-bottom:1px solid #8f969b;min-height:44px}
+.walkTo span{font:24px Georgia;transition:transform .3s}
+.walkTo:hover span{transform:translateX(6px)}
+.romPage nav h2{font:600 16px/2 var(--show);margin-bottom:10px}
+#view .romPage nav button,.romPage nav a{display:flex;align-items:center;gap:10px;border:none;padding:0;background:transparent;font:14px/1.4 var(--zh);color:#465462;min-height:42px}
+.romPage nav i{font:italic 13px Georgia;color:#986044}
+#view .romPage a:hover,#view .romPage button:hover{color:#ac5030}
+.imprint{display:flex;justify-content:space-between;font:italic 15px Georgia;color:#49566a;margin-top:5svh}
+#detailsROM{width:min(500px,92vw);max-height:80svh;background:var(--bg);border:none;border-radius:14px;color:var(--ink);padding:32px;font-size:15px}
+#detailsROM::backdrop{background:#1d304859;backdrop-filter:blur(7px)}
+#detailsROM h2{font:24px var(--show);margin:8px 0 24px}
+#detailsROM button{float:right;background:none;border:none;width:44px;height:44px;font-size:24px}
+#detailsROM dt,#detailsROM p,#detailsROM a{display:block;margin-top:14px}
+#detailsROM dt{font-weight:bold}
+body[data-rom=map] #view .tour{max-width:1090px;padding:3vh var(--pad)}
+body[data-rom=map] .step h3{font:500 20px var(--show)}
+body[data-rom=map] .step .num{background:none!important;border:none!important;font-style:italic!important}
+body[data-rom=map] .tour .pick{background:none;padding:0;display:flex;gap:22px}
+body[data-rom=map] #view .pick button{background:transparent;color:var(--soft);border-radius:0;font-size:14px}
+body[data-rom=map] #view .pick button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px}
+body[data-rom=piece] .work{display:grid;grid-template-columns:1.08fr 1fr;gap:5vw;padding:4vh var(--pad) 7vh;align-items:start}
+body[data-rom=piece] .work .wrap{padding:0}
+body[data-rom=piece] #view .pic{background:none;padding:0;position:sticky;top:24px}
+body[data-rom=piece] .pic img{width:100%;height:auto;max-height:72svh;object-fit:contain}
+body[data-rom=piece] .cred{font-size:11px}
+body[data-rom=piece] #view .work h1{margin:0;font:500 clamp(27px,3vw,54px)/1.3 var(--show)}
+body[data-rom=piece] .sub{font:italic 21px/1.4 Georgia;color:var(--soft)}
+body[data-rom=piece] .room,body[data-rom=piece] .meta{font:14px/1.7 var(--zh)}
+body[data-rom=piece] #view .look{padding:0;background:none;color:#915537;margin:22px 0}
+body[data-rom=piece] .look b{font:500 19px/1.6 var(--show)}
+.languages{display:flex;align-items:center;gap:20px;font-size:14px}
+#view .languages button{padding:0;background:none;border:0;border-radius:0;min-height:44px;color:var(--soft)}
+#view .languages button[aria-pressed=true]{box-shadow:inset 0 -1px;color:var(--ink)}
+.languages a{margin-left:auto;text-decoration:none}
+body[data-rom=piece] .hear{display:block;margin-top:14px}
+body[data-rom=piece] #view .hear button{font-size:14px;font-weight:400;min-height:44px;padding:0 18px;border:none;background:var(--ink);color:white}
+body[data-rom=piece] .hear button:before{content:"▶　"}
+body[data-rom=piece] .hear button.on:before{content:"Ⅱ　"}
+body[data-rom=piece] .hear small{display:inline;margin-left:16px}
+body[data-rom=piece] .duo>div{display:block}
+body[data-rom=piece] .duo p{font:16px/1.95 var(--zh);padding:0;border:none}
+.work[data-lang=zh] :is(.duo,.room,.look) [lang=en],.work[data-lang=zh] #h-en,.work[data-lang=en] :is(.duo p:not([lang]),.look b,#h-zh){display:none}
+@media(max-width:900px){
+body[data-m=rom]{padding:3svh 3.5vw}
+.romPage{padding-top:3svh;min-height:calc(94svh - 68px);padding-bottom:32svh}
+.romPage .columns{grid-template-columns:1fr 1fr 1fr;gap:20px 8px}
+.romTitle{grid-column:1/-1}
+.romTitle h1{font-size:clamp(24px,7vw,40px)}
+.romTitle p{margin:4px 0 6px}
+.romPage nav h2{margin:0;font-size:15px}
+.romPage nav i{font-size:11px}
+#view .romPage nav button,.romPage nav a{font-size:13px;gap:5px;min-height:44px}
+.imprint{font-size:12px;margin-top:3svh}
+.seaEdge{height:36%;background-position:66% center}
+body[data-rom=piece] .work{display:block;padding-top:12px}
+body[data-rom=piece] #view .pic{position:static;margin-bottom:20px}
+body[data-rom=piece] .pic img{max-height:36svh}
+}
+@media(max-width:380px){.romPage nav i{display:none}.romPage .columns{grid-template-columns:1.2fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.seaEdge{animation:none}}
+body[data-rom=piece] figure img{cursor:zoom-in}
+#romZoom{padding:0;border:0;background:none;width:95vw;max-width:none;max-height:none}
+#romZoom::backdrop{background:#10141aef}
+#romZoom img{margin:auto;max-height:90svh;width:100%;object-fit:contain}
+#view #romZoom button{position:fixed;top:15px;right:15px;border:0;width:44px;height:44px;background:#fff;color:#222;font-size:22px}
+body[data-rom=piece] .pic{position:relative}
+#view .pic .expand{position:absolute;top:8px;right:8px;border:none;background:#fffdf1eb;color:#253745;width:40px;height:40px;font-size:20px}
+body[data-rom=piece] #view .work{display:block;padding:0}
+.pieceTop{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:3vw;padding:5svh var(--pad) 0}
+body[data-rom=piece] .room{margin:0;color:var(--ink);font-weight:500}
+body[data-rom=piece] #view .look{margin:14px 0 0}
+body[data-rom=piece] .look b{font-size:16px}
+.piecePlay .languages{margin-top:-10px;gap:12px}
+body[data-rom=piece] .work details{padding:0 var(--pad);margin:14px auto 0;scroll-margin-top:20px}
+body[data-rom=piece] summary{font-size:14px;cursor:pointer;list-style:none;line-height:44px;width:max-content}
+body[data-rom=piece] summary:after{content:"　＋"}
+body[data-rom=piece] details[open] summary:after{content:"　−"}
+body[data-rom=piece] .duo{max-width:640px;margin:18px auto 40px;gap:16px}
+.artStage{position:relative;isolation:isolate;padding:22px 0 32px}
+.artStage .seaEdge{height:94%;mask-image:linear-gradient(transparent,#000 85%);opacity:.8}
+body[data-rom=piece] #view .artStage .pic{position:relative;top:auto;margin:auto;width:fit-content;max-width:90%;background:#fffdf7;padding:8px;box-shadow:0 10px 34px #1e293844;border-radius:5px}
+body[data-rom=piece] .artStage .pic img{max-height:47svh;width:auto;max-width:100%}
+body[data-rom=piece] .artStage .pic svg{width:min(68vw,550px)}
+.artStage .cred{padding:6px 4px 0}
+body[data-rom=piece] .work>.turn{margin:0;padding:12px var(--pad);font-size:15px}
+body[data-rom=piece] .turn a{font-weight:400;border:none}
+body[data-rom=piece] .work>.small{padding:0 var(--pad) 20px;margin:0!important}
+@media(max-width:950px){
+.pieceTop{grid-template-columns:1fr 1fr;gap:18px;padding-top:16px}
+.pieceName{grid-column:1/-1}
+.piecePlay .languages{flex-wrap:wrap;gap:0 14px}
+.piecePlay .languages a{order:3;width:100%;font-size:13px;padding:6px 0}
+body[data-rom=piece] .hear{margin:4px 0 0}
+body[data-rom=piece] #view .hear button{font-size:13px;padding:0 10px}
+body[data-rom=piece] .hear small{margin-left:6px}
+body[data-rom=piece] .meta,body[data-rom=piece] .room{font-size:13px}
+body[data-rom=piece] .work details{margin-top:4px}
+.artStage{padding:8px 0 36px}
+body[data-rom=piece] .artStage .pic img{max-height:42svh}
+}
 </style>
 </head>
 <body data-m="home">
@@ -360,7 +476,7 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 </div>
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
-<script src="app.js?v=promenade1"></script>
+<script src="app.js?v=romfolio2"></script>
 <script>
 const addRouteLink=()=>{
  const name=document.querySelector('#view .name'), routes=document.querySelector('#p-all');

@@ -156,7 +156,36 @@ function hours(m) {
   return `<p>${today ? '今天' : dayName(day[0])}开放</p><p class="now">${day[1]} – ${day[2]}</p>
    <ul class="days">${m.hours.map(h => `<li${h === day ? ' class="on"' : ''}><span>${dayName(h[0])}</span><span>${h[1]}–${h[2]}</span></li>`).join('')}</ul>`;
 }
+function romIndex(m){
+ const links=m.stops.map((s,i)=>`<a href="#rom-${s.id}" title="${s.zh}"><i>0${i+1}</i>${atlas.rom.tags[s.id][2]}</a>`);
+ view.innerHTML=`<article class="romPage">
+ <div class="seaEdge" aria-hidden="true"></div>
+ <div class="columns">
+ <div class="romTitle"><h1>皇家安大略博物馆</h1><p lang="en">Royal Ontario Museum</p>
+ <a class="walkTo" href="#rom-map">漫游地图 <span>⟶</span></a></div>
+ <nav><h2>展品导览</h2>${links.slice(0,3).join('')}</nav>
+ <nav><h2 aria-hidden="true">　</h2>${links.slice(3).join('')}</nav>
+ <nav class="visit"><h2>参观信息</h2><button data-info="times">开放时间</button><button data-info="place">到达方式</button><button data-info="tips">入馆须知</button></nav>
+ </div>
+ <div class="imprint"><span>Toronto, Canada</span><span>100 Queen’s Park</span></div>
+ <dialog id="detailsROM" aria-labelledby="subject"><form method="dialog"><button aria-label="关闭">×</button></form><h2 id="subject"></h2><div id="infoBody"></div></dialog>
+ </article>`;
+ const info={
+ times:hours(m)+'<p class="small">'+m.hoursNote+'</p>',
+ place:`<p lang="en">${m.addr}</p><p>${m.addrNote}</p><a href="https://www.google.com/maps/search/?api=1&query=Royal+Ontario+Museum+Toronto" target="_blank" rel="noopener">打开地图 ↗</a>`,
+ tips:`<ul>${m.warn.map(w=>'<li>'+w+'</li>').join('')}</ul><dl>${m.tips.map(t=>'<dt>'+t[0]+'</dt><dd>'+t[1]+'</dd>').join('')}</dl><p class="small">个人制作的非官方导览，讲解为原创，语音为电脑合成。展品位置以现场为准。</p>`};
+ view.querySelectorAll('[data-info]').forEach(btn=>btn.onclick=()=>{
+ $('subject').textContent=btn.textContent;
+ $('infoBody').innerHTML=info[btn.dataset.info];
+ $('detailsROM').showModal();$('detailsROM').scrollTop=0;
+ });
+ $('detailsROM').onclick=e=>{if(e.target===$('detailsROM')&&!e.target.matches(':hover'))$('detailsROM').close()};
+ keep(m);
+}
+
 function museum(m) {
+  if(m.id==='rom' && location.hash!=='#rom-map')return romIndex(m);
+
   view.innerHTML = `<div class="hero"><img src="${url(m.hero)}" alt="${m.heroAlt}"></div><div class="ribs"></div>
   <div class="wrap name"><h1>${m.zh}</h1><p lang="en">${m.en}</p><p class="q">${m.line.zh}<br><span lang="en" class="small">${m.line.en}</span></p></div>
   <section class="facts"><div class="wrap">${hours(m)}<p class="small">${m.hoursNote}</p>
@@ -172,6 +201,7 @@ function museum(m) {
    </div><ol class="steps" id="steps"></ol></div></section>
   <section class="wrap"><h2>进门之前</h2><dl class="tips">${m.tips.map(t => `<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('')}</dl></section>
   <div class="wrap small"><p>这是个人做的导览，不是 ${m.code} 官方产品。讲解是原创的，语音是电脑合成的。展品会换位置，以现场为准。</p></div>`;
+  if(m.id==='rom')view.replaceChildren(view.querySelector('.tour'));
   const draw = () => {
     $('p-all').setAttribute('aria-pressed', !quick[m.id]); $('p-quick').setAttribute('aria-pressed', quick[m.id]);
     $('plan').innerHTML = plan(m);
@@ -203,6 +233,41 @@ function work(m, s) {
   for (const l of ['zh', 'en']) $('h-' + l).onclick = () => {
     if (now && now.s === s && now.l === l) toggle(); else start(m, s, l);
   };
+  if(m.id==='rom'){
+    const article=view.querySelector('.work'), text=article.querySelector('.wrap');
+    const figure=article.querySelector('figure'),credit=text.querySelector('.cred');
+    if(credit)figure.append(credit);
+    if(s.img){
+      figure.insertAdjacentHTML('beforeend','<button class="expand" aria-label="放大展品">⤢</button><dialog id="romZoom"><button aria-label="关闭">×</button></dialog>');
+      const photo=figure.querySelector('img'),zoom=$('romZoom');
+      zoom.append(photo.cloneNode());
+      figure.querySelector('.expand').onclick=photo.onclick=()=>zoom.showModal();
+      zoom.onclick=()=>zoom.close();
+    }
+    const tabs=document.createElement('div');tabs.className='languages';
+    tabs.innerHTML='<button data-lang="zh">中文</button><button data-lang="en">English</button><a href="#rom-map">漫游地图 ↗</a>';
+    text.insertBefore(tabs,text.querySelector('.hear'));
+    function read(lang){
+      article.dataset.lang=lang;
+      tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+    }
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{read(b.dataset.lang);if(now?.s===s&&now.l!==b.dataset.lang&&!au.paused)start(m,s,b.dataset.lang)});
+    read(now?.m===m?now.l:'zh');
+    const group=(cls,...nodes)=>{
+      const box=document.createElement('div');box.className=cls;
+      box.append(...nodes.map(n=>typeof n==='string'?text.querySelector(n):n));return box
+    };
+    const more=document.createElement('details');
+    more.innerHTML='<summary>阅读讲解</summary>';
+    more.append(text.querySelector('.duo'));
+    if(text.querySelector('.note:not(#err)'))more.append(text.querySelector('.note:not(#err)'));
+    const top=group('pieceTop',group('pieceName','h1','.sub','.look'),group('pieceFacts','.room','.meta'),group('piecePlay',tabs,'.hear','#err'));
+    const edge=document.createElement('div');edge.className='seaEdge';
+    const stage=group('artStage',edge,figure);
+    const turn=text.querySelector('.turn');
+    article.replaceChildren(top,more,stage,turn,...text.children);
+    more.addEventListener('toggle',()=>{if(more.open)more.scrollIntoView({block:'start'})});
+  }
   keep(m); paint();
 }
 
@@ -241,21 +306,23 @@ for (const e of ['play', 'pause', 'ended']) au.addEventListener(e, paint);
 au.addEventListener('timeupdate', () => { if (!drag && au.duration) { $('seek').value = au.currentTime / au.duration * 1000; $('time').textContent = `${mmss(au.currentTime)} / ${mmss(au.duration)}`; } });
 
 /* ---------- views ---------- */
-let last = '';
+let last = '',fromMap=false;
 function show() {
   const [id, ...rest] = location.hash.slice(1).split('-'), m = G.find(x => x.id === id), s = m?.stops.find(x => x.id === rest.join('-'));
   const key = m ? (s ? 'work' : 'museum') : 'home';
-  if (last === 'museum' && key === 'work') scrollBack = scrollY;
+  if(key==='work' && last!=='work'){fromMap=document.body.dataset.rom==='map';scrollBack=last==='museum'?scrollY:0}
+  document.body.dataset.rom=id==='rom'?(s?'piece':location.hash==='#rom-map'?'map':'index'):'';
+  if(id==='rom')document.body.style.setProperty('--vista',$('scene').style.getPropertyValue('--picture')||'url(coast.webp)');
   document.body.dataset.m = m ? m.id : 'home';
   home.hidden = !!m; view.hidden = !m; $('bar').hidden = !m;
   if (m) { $('where').textContent = s ? `${m.code}，第 ${(route(m).includes(s)?route(m):m.stops).indexOf(s) + 1} 件` : m.code; s ? work(m, s) : museum(m); }
   scrollTo(0, last === 'work' && key === 'museum' ? scrollBack : 0);
-  if (key === 'museum' && rest.join('-') === 'map' && last !== 'work') {
+  if (id !== 'rom' && key === 'museum' && rest.join('-') === 'map' && last !== 'work') {
     document.querySelector('.tour').scrollIntoView();
   }
   last = key; paint();
 }
-$('back').onclick = () => { const h = location.hash.slice(1); location.hash = h.includes('-') && !h.endsWith('-map') ? h.split('-')[0] : ''; };
+$('back').onclick = () => { const h = location.hash.slice(1); if(h==='rom-map'){location.hash='rom';return}if(h.startsWith('rom-')&&fromMap){location.hash='rom-map';return}location.hash = h.includes('-') && !h.endsWith('-map') ? h.split('-')[0] : ''; };
 addEventListener('hashchange', show);
 show();
 }
