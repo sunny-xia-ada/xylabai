@@ -440,7 +440,6 @@ body[data-page=piece] .artStage{height:clamp(320px,51svh,680px);overflow:hidden;
 .artStage>span{font-size:12px;color:white;position:relative;text-shadow:0 1px 5px #111}
 #view .artStage .inspect{position:relative;border:0;background:#fbf9f2;color:#232e3b;font-size:14px;padding:0 18px;min-height:44px}
 body[data-page=piece] #view #artDialog .pic{overflow:visible;max-width:100%;padding:10px;background:#fbf9f2}
-body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
 #artDialog svg{width:min(75vw,650px)}
 @media(max-width:720px){
  .lobby{display:block;padding:24px 7% 58px}
@@ -448,20 +447,37 @@ body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
  #scene .sea{aspect-ratio:1.38}
  body[data-page=piece] .artStage{height:43svh}
 }
-#sitePhoto{border:0;background:#fbf9f2;color:#232e3b;padding:10px 10px 14px;border-radius:14px;max-width:92vw;max-height:94svh;text-align:center;font:14px/1.6 var(--zh)}
-#sitePhoto::backdrop{background:#10141aea}
-#sitePhoto img{height:min(64svh,124vw);width:auto;margin:auto;object-fit:contain;border-radius:6px}
-#sitePhoto p{margin:10px 0 4px}
-#sitePhoto a{font-size:12px;color:#465462}
-#sitePhoto [role=status]{max-width:300px;padding:60px 22px}
-#sitePhoto{width:min(92vw,450px)}
-#sitePhoto .photoSwitch{display:flex;justify-content:center;padding-right:30px;gap:14px;margin-bottom:10px}
-#view #sitePhoto .photoSwitch button{background:none;border:0;border-radius:0;min-height:44px;color:#616975;font:14px var(--zh)}
-#view #sitePhoto .photoSwitch button[aria-pressed=true]{color:#202c3b;box-shadow:inset 0 -1px currentColor}
-#sitePhoto .heightPanel{height:calc(min(64svh,124vw) + 81px);display:grid;align-content:center}
-body[data-page=piece] #view #sitePhoto .heightPanel .pic{max-width:100%;box-shadow:none;width:100%;padding:0}
-#view #sitePhoto .heightPanel svg{width:100%;padding:0}
-#view #sitePhoto form button{position:absolute;top:10px;right:10px;height:44px;width:44px;background:#fff;color:#222;font-size:24px;border:0}
+#view #artDialog{background:#fbf9f2;color:#232e3b;width:min(94vw,990px);max-height:94svh;padding:18px clamp(12px,2.8vw,38px) 24px;border-radius:15px;font:14px/1.6 var(--zh)}
+#view #artDialog form button{position:absolute;top:6px;right:6px;z-index:2;background:none}
+.photoGrid{display:grid;gap:clamp(12px,3vw,36px);text-align:center}
+.photoGrid.paired{grid-template-columns:1.1fr 1fr}
+.photoGrid h3{margin:0 0 18px;font:500 clamp(15px,2vw,21px)/1.5 var(--show)}
+.photoGrid p{font-size:clamp(12px,1.25vw,14px);margin-top:12px;color:#415064;text-wrap:pretty}
+.photoGrid a{font-size:12px;color:#66533e;overflow-wrap:anywhere}
+#view #artDialog .enlarge,.photoGrid .diagram{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;height:min(62svh,56vw);padding:0;background:none;position:relative;inset:auto;border-radius:0}
+#view #artDialog .enlarge{cursor:zoom-in}
+#view #artDialog .enlarge img{width:100%;height:100%;max-height:min(62svh,56vw);object-fit:contain}
+#artDialog .enlarge span{position:absolute;right:3px;bottom:3px;font:19px/30px Arial;width:30px;color:#172538;background:#fffdf3dc;border-radius:100%}
+#view #artDialog .photoGrid svg{width:100%;height:auto;max-height:100%;font:15px var(--zh);fill:currentColor}
+#view #artDialog:not(.expanded) .photoGrid:not(.paired) .enlarge{height:min(56svh,84vw)}
+#view #artDialog.expanded .enlarge{height:74svh}
+#view #artDialog.expanded .enlarge img{max-height:74svh}
+#view #artDialog.expanded .photoGrid{grid-template-columns:1fr}
+#view #artDialog.expanded .photoRight{display:none}
+#view #artDialog.expanded .enlarge{cursor:zoom-out}
+.scale{display:flex;width:100%;justify-content:center;height:85%;gap:10%;font-size:clamp(12px,1.5vw,16px)}
+.scale>div{display:grid;width:36%;grid-template-rows:1fr auto;align-items:end;position:relative}
+.scale i{grid-row:1;width:48%;margin:0 auto;background:#ba6a37;height:86%;border-radius:100px 100px 0 0}
+.scale b{position:absolute;bottom:calc(86% + 4px);width:100%;font:italic clamp(13px,1.8vw,21px) Georgia}
+.scale>div+div i{height:53.36%;background:#354c66}
+.scale>div+div b{bottom:calc(53.36% + 12px)}
+.sheetSize{width:100%;aspect-ratio:297/210;border:1px dashed #786451;display:grid;place-items:center}
+.sheetSize div{background:#915532;color:white;display:grid;place-items:center;width:85.19%;height:82.38%;font:clamp(11px,2vw,18px) Georgia}
+@media(max-width:600px){
+ #view #artDialog{padding-top:42px}
+ .photoGrid h3{margin-bottom:8px}
+ #artDialog .enlarge span{font-size:15px;width:22px;line-height:22px}
+}
 </style>
 </head>
 <body data-m="home">
@@ -499,7 +515,7 @@ body[data-page=piece] #view #sitePhoto .heightPanel .pic{max-width:100%;box-shad
 </div>
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
-<script src="app.js?v=photo6"></script>
+<script src="app.js?v=photo7"></script>
 <script>
 document.getElementById('about').onclick=()=>document.getElementById('sources').showModal();
 {

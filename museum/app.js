@@ -17,7 +17,7 @@ let scrollBack = 0;
 const jobs = {};
 function keep(m) {
   if (jobs[m.id]) return showKept(m);
-  const list = [m.hero,`img/${m.id}-promenade.webp`, ...m.stops.map(s=>backdrop(m,s)), ...m.stops.filter(s => s.img).map(s => s.img), ...m.stops.flatMap(s => [clip(m, s, 'zh'), clip(m, s, 'en')])];
+  const list = [m.hero,`img/${m.id}-promenade.webp`, ...m.stops.map(s=>backdrop(m,s)), ...m.stops.map(s=>originalPath(m,s)).filter(Boolean), ...m.stops.flatMap(s => [clip(m, s, 'zh'), clip(m, s, 'en')])];
   const job = jobs[m.id] = {list: [...new Set(list)], done: 0, failed: false, running: false};
   run(m, job);
 }
@@ -186,6 +186,73 @@ function museum(m) {
 }
 
 /* ---------- one work ---------- */
+const originals={
+ 'ago-moments':['艺术家 Thomas J Price 与雕塑同框，2025 年 7 月 30 日','Leah Maghanoy © AGO','https://readfoyer.com/article/thomas-j-prices-moments-contained-ago','身高对比','雕塑比 1.70 米的人高 1.04 米'],
+ 'ago-canoe':['Tom Thomson · The Canoe · AGO L69.48','Tom Thomson Catalogue Raisonné','https://www.tomthomsoncatalogue.org/catalogue/entry.php?id=120','尺寸对比','虚线为横放的 A4 纸'],
+ 'ago-thunderbird':['Norval Morrisseau 的六联画与参观者','Albinger · 展厅实拍','https://albinger.files.wordpress.com/2014/06/morrisseau-the-six-panels-of-man-changing-into-thunderbird.jpg?w=1400','六块画板','从左到右，底色逐渐变深'],
+ 'ago-moore':['亨利·摩尔雕塑中心 · 展厅历史照片','AGO 档案 A-01359','https://ago.ca/agoinsider/henry-moore-sculpture-centre-re-opening-summer-2016','观赏路线','绕雕塑走一圈，留意空隙的变化'],
+ 'rom-parasaur':['副栉龙化石与向后延伸的头冠','Royal Ontario Museum','https://www.rom.on.ca/whats-on/galleries/james-and-louise-temerty-galleries-age-dinosaurs','头冠结构','虚线表示气流折返的路径'],
+ 'rom-desert':['展柜中的白铅矿「沙漠之光」','Royal Ontario Museum','https://www.rom.on.ca/learn/resource-hub/romkids-artventures-gemstones-light-desert','色散示意','白光经过宝石，分成不同颜色']
+};
+function originalPath(m,s){
+ const key=m.id+'-'+s.id;
+ return s.img||(originals[key]?'img/'+key+'-photo.webp':null);
+}
+function photoViewer(m,s,figure,inspect,zoom){
+ const pair=originals[m.id+'-'+s.id],path=originalPath(m,s);
+ const painting=['canoe','renoir'].includes(s.id);
+ const label=painting?'原作':'实拍';
+ inspect.textContent=path?'查看'+label+' ↗':'查看示意图 ↗';
+ inspect.setAttribute('aria-haspopup','dialog');
+ zoom.setAttribute('aria-label',s.zh+' · '+label);
+ zoom.innerHTML='<form method="dialog"><button aria-label="关闭">×</button></form>';
+ const panels=document.createElement('div');
+ panels.className='photoGrid';
+ zoom.append(panels);
+ if(path){
+   const left=document.createElement('div');
+   left.className='photoLeft';
+   left.innerHTML=`<h3>${painting?'原作图':'现场实拍'}</h3><button class="enlarge" aria-label="放大图片"><img alt=""><span aria-hidden="true">⤢</span></button><p></p>`;
+   const img=left.querySelector('img'),enlarge=left.querySelector('button');
+   img.alt=s.alt||pair[0];
+   left.querySelector('p').textContent=pair?pair[0]:s.credit;
+   if(pair){
+     const credit=document.createElement('a');
+     credit.href=pair[2];credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent=pair[1]+' ↗';
+     left.append(credit);
+   }
+   panels.append(left);
+   const expand=on=>{
+     zoom.classList.toggle('expanded',on);
+     enlarge.setAttribute('aria-label',on?'还原图片':'放大图片');
+     enlarge.querySelector('span').textContent=on?'↙':'⤢';
+   };
+   enlarge.onclick=()=>expand(!zoom.classList.contains('expanded'));
+   zoom.onclose=()=>expand(false);
+   inspect.onclick=()=>{img.src=url(path);zoom.showModal();zoom.scrollTop=0};
+ }else inspect.onclick=()=>zoom.showModal();
+ if(pair||!path){
+   panels.classList.toggle('paired',!!pair);
+   const right=document.createElement('div');
+   right.className='photoRight';
+   right.innerHTML='<h3>'+(pair?pair[3]:'示意图')+'</h3>';
+   const diagram=document.createElement('div');diagram.className='diagram';
+   if(s.fig==='height'){
+     diagram.innerHTML='<div class="scale"><div><b>2.74 m</b><i></i>雕塑</div><div><b>1.70 m</b><i></i>参观者</div></div>';
+   }else if(s.fig==='size'){
+     diagram.innerHTML='<div class="sheetSize"><div>25.3 × 17.3 cm</div></div>';
+   }else{
+     const svg=figure.querySelector('svg');
+     svg.querySelectorAll('text').forEach(t=>{if(+t.getAttribute('y')>svg.viewBox.baseVal.height-20)t.remove()});
+     diagram.append(svg);
+   }
+   right.append(diagram);
+   if(pair){const note=document.createElement('p');note.textContent=pair[4];right.append(note)}
+   panels.append(right);
+ }
+ zoom.onclick=e=>{if(e.target===zoom&&!zoom.matches(':hover'))zoom.close()};
+}
+
 function work(m, s) {
   const r = route(m).includes(s) ? route(m) : m.stops, i = r.indexOf(s), a = r[i - 1], b = r[i + 1];
   view.innerHTML = `<article class="work"><figure class="pic">${s.img ? `<img src="${url(s.img)}" alt="${s.alt}">` : FIG[s.fig]()}</figure>
@@ -209,11 +276,10 @@ function work(m, s) {
     const figure=article.querySelector('figure'),credit=text.querySelector('.cred');
     if(credit)figure.append(credit);
     const zoom=document.createElement('dialog');
-    zoom.id='artDialog';zoom.innerHTML='<button aria-label="关闭">×</button>';
-    zoom.append(figure);
+    zoom.id='artDialog';
     const inspect=document.createElement('button');
-    inspect.className='inspect';inspect.textContent=s.img?'查看原图 ↗':'查看示意图 ↗';
-    inspect.onclick=()=>zoom.showModal();zoom.onclick=()=>zoom.close();
+    inspect.className='inspect';
+    photoViewer(m,s,figure,inspect,zoom);
     const tabs=document.createElement('div');tabs.className='languages';
     tabs.innerHTML=`<button data-lang="zh">中文</button><button data-lang="en">English</button><a href="#${m.id}-map">漫游地图 ↗</a>`;
     text.insertBefore(tabs,text.querySelector('.hear'));
@@ -235,43 +301,6 @@ function work(m, s) {
     const edge=document.createElement('div');edge.className='galleryEdge';
     const caption=document.createElement('span');caption.textContent='展品意象 · AI 插画';
     const stage=group('artStage',edge,caption,inspect,zoom);
-    if(m.id==='ago'&&s.id==='moments'){
-      const photo=document.createElement('dialog');
-      photo.id='sitePhoto';photo.setAttribute('aria-label','被克制的瞬间 · 实拍与身高对比');
-      photo.innerHTML=`<form method="dialog"><button aria-label="关闭">×</button></form>
-        <div class="photoSwitch" role="group" aria-label="查看方式"><button aria-pressed="true">现场实拍</button><button aria-pressed="false">身高对比</button></div>
-        <div class="realPanel"><div role="status">正在加载现场照片…</div>
-        <img hidden referrerpolicy="no-referrer" alt="AGO 门前，艺术家 Thomas J Price 站在双手插袋的青铜雕像旁">
-        <p>艺术家 Thomas J Price 与作品同框<br>2025 年 7 月 30 日 · AGO 正门</p>
-        <a href="https://readfoyer.com/article/thomas-j-prices-moments-contained-ago" target="_blank" rel="noopener noreferrer">摄影 Leah Maghanoy © AGO　查看来源 ↗</a></div>`;
-      const img=photo.querySelector('img'),status=photo.querySelector('[role=status]');
-      const real=photo.querySelector('.realPanel');
-      const [photoBtn,heightBtn]=photo.querySelectorAll('.photoSwitch button');
-      const height=group('heightPanel',figure);
-      height.insertAdjacentHTML('beforeend','<p>雕塑比身高 1.70 米的人高 1.04 米</p>');
-      photo.append(height);
-      zoom.replaceWith(photo);
-      function compare(on){
-        height.hidden=!on;real.hidden=on;
-        heightBtn.setAttribute('aria-pressed',on);
-        photoBtn.setAttribute('aria-pressed',!on);
-      }
-      photoBtn.onclick=()=>compare(false);
-      heightBtn.onclick=()=>compare(true);
-      inspect.textContent='查看实拍 ↗';
-      inspect.setAttribute('aria-haspopup','dialog');
-      inspect.onclick=()=>{
-        compare(false);
-        photo.showModal();
-        photo.scrollTop=0;
-        if(!img.hidden)return;
-        status.textContent='正在加载现场照片…';
-        img.onload=()=>{status.hidden=true;img.hidden=false};
-        img.onerror=()=>{status.textContent='照片加载失败，可点击下方来源在 AGO 刊物中查看。'};
-        img.src='img/ago-moments-photo.webp';
-      };
-      photo.onclick=e=>{if(e.target===photo&&!photo.matches(':hover'))photo.close()};
-    }
     const turn=text.querySelector('.turn');
     article.replaceChildren(top,more,stage,turn,...text.children);
     more.addEventListener('toggle',()=>{if(more.open)more.scrollIntoView({block:'start'})});
