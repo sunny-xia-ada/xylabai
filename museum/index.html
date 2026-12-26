@@ -199,12 +199,76 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 #view .hero img{height:31svh}
 }
 @media(prefers-reduced-motion:reduce){.tile:hover .ph:before{transform:none}}
+#home{max-width:none;padding:0}
+#scene{height:100svh;min-height:530px;position:relative;isolation:isolate;overflow:hidden;background:#a5a589;color:#322d29;--edge:clamp(14px,2vw,30px);--mono:'Courier New',monospace}
+#land,.slip,.grain,.glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#land{object-fit:cover;filter:saturate(.89);transition:opacity .22s}
+#scene.change #land{opacity:0}
+#paper{position:absolute;top:40%;height:76%;width:min(78vw,970px);left:50%;transform:translateX(-50%);background:radial-gradient(ellipse at 30% 0,#fff9ec,transparent 52%),linear-gradient(165deg,#fdfafa,#ecebf1);box-shadow:0 0 26px #23150822;transition:translate .12s ease-out}
+.slip{transition:transform .38s cubic-bezier(.65,0,.25,1)}
+.change .slip{transform:translateY(70%)}
+.letter,#read{position:absolute;left:12%;right:10%}
+.letter{bottom:61%;font:clamp(16px,2vw,29px)/1.6 var(--mono)}
+#edition{font:12px var(--mono);letter-spacing:.08em;color:#6b6259}
+#title{font:normal clamp(28px,3.8vw,58px)/1.12 Georgia,'Songti SC','Noto Serif CJK SC',serif;margin:10px 0 18px;letter-spacing:-.035em}
+#words{font-size:clamp(16px,1.55vw,24px);min-height:1.6em}
+#words:after{content:'';display:inline-block;height:1em;vertical-align:-.13em;width:2px;background:currentColor;animation:cursor 1s steps(2) 4}
+@keyframes cursor{50%{opacity:0}}
+#read{top:47%;pointer-events:auto;text-decoration:none;font-size:14px;width:max-content;padding:10px 0;border-bottom:1px solid #79726d}
+.glass{top:72%;border-top:2px solid #38332fc9;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);background:#eeeafa12;mask-image:linear-gradient(black,black 1%,transparent 7%,transparent 17%,black 28%)}
+.grain{background:url("data:image/svg+xml,%3Csvg viewBox='0 0 155 155' xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.6' d='M0 0h155v155H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.32}
+.edge{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+.upper{top:var(--edge)}.lower{bottom:max(var(--edge),env(safe-area-inset-bottom))}
+.edge>*{background:#fffc;color:#3b3734;backdrop-filter:blur(12px);padding:0 15px;border:0;border-radius:7px;font:14px/44px var(--mono);letter-spacing:.02em}
+.edge button:hover{background:white}
+#directory{max-width:1380px;padding-block:32px;scroll-margin-top:0}
+#directory .intro{margin:20px 0 26px}
+#directory h1{font-size:clamp(40px,4.5vw,64px)}
+#directory .tiles,#artGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#directory .tiles{grid-template-columns:1fr 1fr}
+#directory .tile,.print{border:1px solid #dededa;padding:7px;border-radius:17px;background:#f5f5f3;text-decoration:none}
+#directory .ph,.print img{border-radius:11px;aspect-ratio:1.8;object-fit:cover;width:100%}
+#directory .cap{padding:12px 8px 0}
+#directory .tile:after{margin:6px 8px}
+#directory h2{margin:38px 0 18px;font:36px Georgia,serif}
+.print img{aspect-ratio:1.34;transition:filter .2s}
+.print:hover img{filter:brightness(.85)}
+.print span{display:block;padding:10px 5px 3px;font-size:14px}
+.print small{font:12px monospace;color:#706e69;margin-right:9px}
+@media(max-width:760px){
+ #paper{width:88%;top:37%;height:83%}
+ .letter,#read{left:8%;right:7%}
+ #title{font-size:clamp(25px,6vw,36px);margin:10px 0 14px}
+ #words{font-size:16px;line-height:1.7}
+ .edge>*{font-size:12px;padding-inline:12px}
+ #directory .tiles{grid-template-columns:1fr}
+ #artGrid{grid-template-columns:1fr 1fr;gap:10px}
+ .print span{font-size:13px}.print small{display:block;margin-bottom:5px}
+}
+@media(max-height:690px){#title{font-size:24px;margin:6px 0}#paper{top:32%;height:95%}#words{font-size:15px}#read{top:44%}}
+@media(prefers-reduced-motion:reduce){#scene *{animation:none;transition:none}}
+body.playing #scene{height:calc(100svh - 110px)}
+body.playing #scene .lower{bottom:12px}
+#directory:focus{outline:none}
+@media(max-width:370px),(max-height:620px){#title{font-size:21px;line-height:1.06}#words{font-size:14px;line-height:1.45}.letter{bottom:60%}}
 </style>
 </head>
 <body data-m="home">
 <header id="bar" hidden><button id="back" type="button">返回</button><span id="where" class="small"></span></header>
 <main id="app">
- <div id="home" class="wrap">
+ <div id="home"><div id="scene" aria-label="馆藏选读">
+ <img id="land" src="img/renoir.jpg" alt="" fetchpriority="high">
+ <div class="slip"><div id="paper">
+  <div class="letter"><small id="edition"></small><h2 id="title"></h2>
+  <div id="words" aria-hidden="true"></div></div>
+  <a id="read" href="#ago-renoir">阅读与聆听　↗</a>
+ </div></div>
+ <div class="glass"></div><div class="grain"></div>
+ <div class="edge upper"><span>XYLab Museum</span><button id="browse">展馆与路线　↓</button></div>
+ <div class="edge lower"><button id="lang">中 / EN</button><button id="nextArt">换一张　→</button></div>
+</div>
+<div class="wrap" id="directory" tabindex="-1">
+
   <header class="mast"><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 30V15a14 14 0 0 1 28 0v15M7 30V15a9 9 0 0 1 18 0v15M12 30V15a4 4 0 0 1 8 0v15"/></svg>XYLab Museum</span><span class="guide"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 17v-5a10 10 0 0 1 20 0v5M2 13h5v8H4l-2-2zM22 13h-5v8h3l2-2z"/></svg>中英语音导览</span></header>
   <div class="intro"><h1 lang="en" aria-label="多伦多博物馆 Toronto">Toronto<em>.</em></h1>
   <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
@@ -214,7 +278,7 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
    <a class="tile t-ago" href="#ago" data-id="ago"><div class="ph" role="img" aria-label="AGO 的木结构长廊"></div><div class="cap"><b>安大略美术馆</b><span lang="en">Art Gallery of Ontario (AGO)</span></div></a>
    <a class="tile t-rom" href="#rom" data-id="rom"><div class="ph" role="img" aria-label="ROM 的巴洛龙骨架剪影"></div><div class="cap"><b>皇家安大略博物馆</b><span lang="en">Royal Ontario Museum (ROM)</span></div></a>
   </div>
-  <footer class="small" id="credits">
+  <h2>Selected Works</h2><div id="artGrid"></div><footer class="small" id="credits">
    <p>个人做的非官方导览，和两座博物馆没有关系。<span lang="en">An unofficial personal guide, not affiliated with either museum.</span></p>
    <details><summary>图片来源与授权</summary><p><b>图片来自 <span lang="en">Wikimedia Commons</span>，有裁切和缩小</b></p>
    <ul>
@@ -224,7 +288,7 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
     <li>弥勒佛会图、彩棺：Daderot，<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
     <li>《沙图的塞纳河》：雷诺阿，公有领域</li>
    </ul>
-  </details></footer>
+  </details></footer></div>
  </div>
  <div id="view" hidden></div>
 </main>
@@ -245,5 +309,44 @@ const addRouteLink=()=>{
  name.append(button);
 };
 addRouteLink();addEventListener('hashchange',addRouteLink);
+</script><script>{
+ const el=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)');
+ const art=['renoir','maitreya','galleria','gordo','zu','djed'].map(id=>{
+  const m=GUIDE.find(m=>m.stops.some(s=>s.id===id)),s=m.stops.find(s=>s.id===id);
+  return {...s,code:m.code,link:'#'+m.id+'-'+id}
+ });
+ el('artGrid').innerHTML=art.map(a=>'<a class="print" href="'+a.link+'"><img loading="lazy" alt="" src="'+a.img+'"><span><small>'+a.code+'</small>'+a.zh+'</span></a>').join('');
+ let index=0,language='zh',timer,busy=false;
+ function draw(){
+  clearTimeout(timer);
+  const a=art[index],phrase=a.look[language],en=language==='en';
+  el('land').src=a.img;el('land').alt=a.alt;
+  el('land').style.objectPosition=a.id==='djed'?'50% 25%':'50% 45%';
+  el('edition').textContent=a.code+'  /  0'+(index+1)+' — 06';
+  el('title').textContent=en?a.zh:a.en;
+  el('read').href=a.link;el('read').textContent=en?'Read & listen ↗':'阅读与聆听　↗';
+  el('read').ariaLabel=a.zh+' · '+phrase+' · '+el('read').textContent;
+  el('lang').textContent=en?'中文':'English';
+  let n=calm.matches?phrase.length:0;
+  function type(){
+   el('words').textContent=phrase.slice(0,n);
+   el('paper').style.translate=calm.matches?'0':(1-n/phrase.length)*(innerWidth>760?14:5)+'vw';
+   if(n<phrase.length){n++;timer=setTimeout(type,n===1?350:en?48:138)}
+  }
+  type()
+ }
+ function turn(d){
+  if(busy)return;
+  busy=true;el('scene').classList.add('change');
+  setTimeout(()=>{index=(index+d+art.length)%art.length;draw();el('scene').classList.remove('change');busy=false},calm.matches?0:380)
+ }
+ el('nextArt').onclick=()=>turn(1);
+ el('lang').onclick=()=>{language=language==='zh'?'en':'zh';draw()};
+ el('browse').onclick=()=>{el('directory').focus({preventScroll:true});el('directory').scrollIntoView({behavior:calm.matches?'instant':'smooth'})};
+ let x,y;
+ el('scene').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ el('scene').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-y)*2)turn(dx<0?1:-1)},{passive:true});
+ draw();
+}
 </script></body>
 </html>
