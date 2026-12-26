@@ -2,10 +2,14 @@
 const $ = id => document.getElementById(id);
 const G = window.GUIDE;                         // content lives in guide.js
 const home = $('home'), view = $('view'), au = $('au');
+const zhTimes={"canoe": "1:16", "thunderbird": "1:14", "renoir": "1:02", "zu": "1:14", "moments": "1:02", "maitreya": "1:19", "galleria": "1:09", "moore": "1:03", "djed": "1:04", "gordo": "1:13", "parasaur": "1:10", "desert": "0:58"};
+const speed=document.getElementById('speed');
+const rates={zh:1,en:1};
+speed.onchange=()=>{if(now){rates[now.l]=Number(speed.value);au.playbackRate=rates[now.l]}};
 const quick = {ago: false, rom: false};
 const store = {};                               // path -> blob: URL, so sound and pictures survive a lost signal
 const url = p => store[p] || p;
-const clip = (m, s, l) => `audio/${m.id}-${s.id}-${l}.mp3`;
+const clip = (m, s, l) => `audio/${m.id}-${s.id}-${l==="zh"?"zh-soft":l}.mp3`;
 let now = null;                                 // what the player holds: {m, s, l}
 let scrollBack = 0;
 
@@ -167,7 +171,7 @@ function work(m, s) {
    <p class="room">${s.room}<br><span lang="en">${s.roomEn}</span></p>
    <p class="meta">${s.by}<br>${s.meta}</p>
    <div class="look"><b>${s.look.zh}</b><span lang="en">${s.look.en}</span></div>
-   <div class="hear"><button type="button" id="h-zh">听中文<small>${s.sec.zh}</small></button><button type="button" id="h-en" lang="en">Listen in English<small>${s.sec.en}</small></button></div>
+   <div class="hear"><button type="button" id="h-zh">听中文<small>${zhTimes[s.id]||s.sec.zh}</small></button><button type="button" id="h-en" lang="en">Listen in English<small>${s.sec.en}</small></button></div>
    <p id="err" class="note" role="alert" hidden></p>
    <div class="duo">${s.text.map(p => `<div><p>${p.zh}</p><p lang="en">${p.en}</p></div>`).join('')}</div>
    ${s.check ? `<p class="note">${s.check}</p>` : ''}
@@ -185,6 +189,7 @@ const mmss = t => { t = Math.max(0, Math.round(t || 0)); return `${t / 60 | 0}:$
 function start(m, s, l) {
   now = {m, s, l};
   au.src = url(clip(m, s, l));
+  speed.value=String(rates[l]);au.defaultPlaybackRate=rates[l];au.playbackRate=rates[l];
   $('player').hidden = false; document.body.classList.add('playing');
   $('ptitle').textContent = l === 'zh' ? s.zh : s.en;
   $('seek').value = 0; $('time').textContent = '0:00';

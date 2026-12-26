@@ -319,11 +319,11 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 </main>
 <div id="player" hidden>
  <div class="row"><span id="ptitle"></span><button id="back10" type="button" aria-label="后退 10 秒">−10 秒</button><button id="play" type="button">暂停</button></div>
- <div class="row"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度"><span id="time">0:00</span></div>
+ <div class="row"><select id="speed" aria-label="讲解语速" style="background:var(--ink);color:var(--bg);border:1px solid #888;border-radius:6px;font-size:16px;padding:4px"><option value="0.85">0.85×</option><option value="0.95">0.95×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option></select><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度"><span id="time">0:00</span></div>
 </div>
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=soft1"></script>
 <script>
 const addRouteLink=()=>{
  const name=document.querySelector('#view .name'), routes=document.querySelector('#p-all');
