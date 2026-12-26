@@ -266,12 +266,12 @@ body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
 </style>
 </head>
 <body data-m="home">
-<header id="bar" hidden><button id="back" type="button">返回</button><button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 钢琴</button><span id="where" class="small"></span></header>
+<header id="bar" hidden><button id="back" type="button">返回</button><button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 播放钢琴</button><span id="where" class="small"></span></header>
 <main id="app">
  <div id="home"><div id="scene" aria-label="馆藏选读">
  <div class="frame">
   <div class="sea"><canvas id="sky" aria-hidden="true"></canvas>
-   <button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 钢琴</button><button id="motion" aria-label="暂停动画">Ⅱ</button>
+   <button class="piano" type="button" aria-pressed="false" aria-label="播放钢琴曲"><span aria-hidden="true">♫</span> 播放钢琴</button><button id="motion" aria-label="暂停动画">Ⅱ</button>
   </div>
   <div class="folio">
    <div class="identity"><small>XYLAB　 /　 TORONTO</small><div>Museum</div>
@@ -457,26 +457,44 @@ new ResizeObserver(size).observe(canvas);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
 document.addEventListener('visibilitychange',sync);size();sync()
 }
-</script><audio id="bgPiano" loop preload="none" src="afterglow.mp3"></audio>
+</script><audio id="bgPiano" loop playsinline preload="metadata" src="afterglow-piano.mp3"></audio>
+<div id="soundHelp" hidden role="status" style="position:fixed;top:72px;left:50%;transform:translateX(-50%);background:white;color:#222;padding:12px 15px;border-radius:12px;box-shadow:0 3px 20px #0002;z-index:10;width:max-content;max-width:94vw;font-size:14px">音乐暂时无法播放。<a href="afterglow-piano.mp3" target="_blank" rel="noopener">直接听钢琴曲 ↗</a> <button aria-label="关闭提示" style="background:none;border:0;padding:8px">×</button></div>
 <script>
 {
- const song=document.getElementById('bgPiano'),voice=document.getElementById('au'),buttons=document.querySelectorAll('.piano');
- const render=()=>{
+ const song=document.getElementById('bgPiano'),voice=document.getElementById('au'),buttons=document.querySelectorAll('.piano'),help=document.getElementById('soundHelp');
+ let stalled,buffering=false;
+ help.querySelector('button').onclick=()=>help.hidden=true;
+ function render(){
   const on=!song.paused;
+  const t=Math.floor(song.currentTime||0);
   buttons.forEach(b=>{
    b.setAttribute('aria-pressed',String(on));
    b.setAttribute('aria-label',on?'暂停钢琴曲':'播放钢琴曲');
-   b.textContent=on?'Ⅱ 暂停钢琴':'♫ 钢琴';
+   b.textContent=!on?'♫ 播放钢琴':buffering?'加载中…':'Ⅱ '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
   });
- };
- song.volume=.72;
- for(const b of buttons)b.onclick=async()=>{
+ }
+ function failed(){clearTimeout(stalled);song.pause();help.hidden=false;render()}
+ function wait(){
+  if(song.paused)return;
+  buffering=true;render();clearTimeout(stalled);
+  stalled=setTimeout(()=>{if(!song.paused&&buffering)failed()},10000)
+ }
+ for(const b of buttons)b.onclick=()=>{
+  help.hidden=true;
   if(!song.paused){song.pause();return}
   voice.pause();
-  try{await song.play()}catch(e){if(e.name!=='AbortError')b.textContent='重试钢琴'}
+  if(song.error)song.load();
+  song.muted=false;
+  const attempt=song.play();
+  wait();
+  if(attempt)attempt.catch(e=>{if(e.name!=='AbortError')failed()})
  };
  voice.addEventListener('play',()=>{if(!voice.paused)song.pause()});
- song.addEventListener('play',render);song.addEventListener('pause',render);
+ song.addEventListener('waiting',wait);
+ song.addEventListener('playing',()=>{clearTimeout(stalled);buffering=false;help.hidden=true;render()});
+ song.addEventListener('timeupdate',render);
+ song.addEventListener('pause',()=>{clearTimeout(stalled);render()});
+ song.addEventListener('error',()=>{if(buffering||!song.paused)failed()});
 }
 </script></body>
 </html>
