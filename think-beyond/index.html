@@ -200,6 +200,16 @@ figcaption{font-size:14px;line-height:1.75;color:var(--soft);margin-top:18px}
 .topnav:has(.reading-player:not([hidden])) a{flex-shrink:0}
 .topnav:has(.reading-player:not([hidden])) span{margin-left:auto}
 #piano-status:not(:empty){position:fixed;bottom:24px;right:16px;padding:6px 12px;color:white;background:#302d3e;border-radius:16px;font-size:13px;z-index:10}
+
+.shuffle{display:grid;place-items:center;width:44px;height:44px;touch-action:manipulation;border-radius:50%}
+.shuffle svg{display:block;box-sizing:border-box;width:28px;height:28px;padding:6px;color:#34323f;background:#ffffffd9;border-radius:50%;box-shadow:0 1px 6px #241f4117;transition:transform .2s}
+.shuffle:active svg{background:#302d3e;color:white}
+@media(hover:hover){.shuffle:hover svg{transform:scale(1.1)}}
+.room>.shuffle{position:absolute;z-index:2;right:calc(12% + 36px);top:58.5%;transform:translateY(-50%)}
+@media(max-aspect-ratio:11/10){.room>.shuffle{top:78.84%}}
+.topnav .shuffle{flex:0 0 44px;margin-left:4px}
+.topnav .reading-player{margin-left:0}
+#piano-status{pointer-events:none}
 </style>
 </head>
 <body>
@@ -209,6 +219,11 @@ figcaption{font-size:14px;line-height:1.75;color:var(--soft);margin-top:18px}
 <header class="corner"><h1><a href="#shelf">THINK BEYOND <b>洞见</b></a><small>商业洞察 合刊 · 第一卷</small></h1><dl><div><dd>24</dd><dt>张图表</dt></div><div><dd>145</dd><dt>条来源</dt></div></dl></header>
 <div class="stage"><ul class="deck" id="deck" aria-label="六本《洞见》"><li data-i="0" aria-hidden="true"><a href="#no01" tabindex="-1" aria-label="翻开 No.01 男装 与 创作者经济"><span class="cv cv01"></span></a></li><li data-i="1" aria-hidden="true"><a href="#no03" tabindex="-1" aria-label="翻开 No.03 运动服饰 与 &quot;换设计&quot;的局限"><span class="cv cv03"></span></a></li><li data-i="2" aria-hidden="true"><a href="#no04" tabindex="-1" aria-label="翻开 No.04 中国 与 &quot;市场入口&quot;的经济学"><span class="cv cv04"></span></a></li><li data-i="3" aria-hidden="true"><a href="#no05" tabindex="-1" aria-label="翻开 No.05 快时尚 与 向上走的代价"><span class="cv cv05"></span></a></li><li data-i="4" aria-hidden="true"><a href="#no06" tabindex="-1" aria-label="翻开 No.06 营销 与 &quot;证明&quot;的溢价"><span class="cv cv06"></span></a></li><li data-i="5" aria-hidden="true"><a href="#no07" tabindex="-1" aria-label="翻开 No.07 美妆 与 犒赏的价格"><span class="cv cv07"></span></a></li><li data-i="0"><a href="#no01" aria-label="翻开 No.01 男装 与 创作者经济"><span class="cv cv01"></span></a></li><li data-i="1"><a href="#no03" aria-label="翻开 No.03 运动服饰 与 &quot;换设计&quot;的局限"><span class="cv cv03"></span></a></li><li data-i="2"><a href="#no04" aria-label="翻开 No.04 中国 与 &quot;市场入口&quot;的经济学"><span class="cv cv04"></span></a></li><li data-i="3"><a href="#no05" aria-label="翻开 No.05 快时尚 与 向上走的代价"><span class="cv cv05"></span></a></li><li data-i="4"><a href="#no06" aria-label="翻开 No.06 营销 与 &quot;证明&quot;的溢价"><span class="cv cv06"></span></a></li><li data-i="5"><a href="#no07" aria-label="翻开 No.07 美妆 与 犒赏的价格"><span class="cv cv07"></span></a></li><li data-i="0" aria-hidden="true"><a href="#no01" tabindex="-1" aria-label="翻开 No.01 男装 与 创作者经济"><span class="cv cv01"></span></a></li><li data-i="1" aria-hidden="true"><a href="#no03" tabindex="-1" aria-label="翻开 No.03 运动服饰 与 &quot;换设计&quot;的局限"><span class="cv cv03"></span></a></li><li data-i="2" aria-hidden="true"><a href="#no04" tabindex="-1" aria-label="翻开 No.04 中国 与 &quot;市场入口&quot;的经济学"><span class="cv cv04"></span></a></li><li data-i="3" aria-hidden="true"><a href="#no05" tabindex="-1" aria-label="翻开 No.05 快时尚 与 向上走的代价"><span class="cv cv05"></span></a></li><li data-i="4" aria-hidden="true"><a href="#no06" tabindex="-1" aria-label="翻开 No.06 营销 与 &quot;证明&quot;的溢价"><span class="cv cv06"></span></a></li><li data-i="5" aria-hidden="true"><a href="#no07" tabindex="-1" aria-label="翻开 No.07 美妆 与 犒赏的价格"><span class="cv cv07"></span></a></li></ul>
 <div class="under"><button type="button" class="arr" id="prev" aria-label="上一本">←</button><a class="cap" id="cap" href="#no07" aria-live="polite"><strong>美妆 与 犒赏的价格</strong><span>美妆巨头让顾客每一瓶都付得更多——但只在少数他们不愿买平替的品类里</span><time>2026.11.12</time></a><button type="button" class="arr" id="next" aria-label="下一本">→</button></div></div>
+<button id="shuffle" type="button" class="shuffle" title="随机换一首 · Shuffle" aria-label="随机换一首 · Shuffle">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.8 0 3.2-1.6 4.6-3.6M14.4 9.6C15.8 7.6 17 6 18 6h3m-3-3 3 3-3 3"/>
+  </svg>
+</button>
 <button id="turntable" type="button" class="turntable piano-toggle" aria-label="播放钢琴曲《书页之间》" title="播放钢琴曲《书页之间》"><b class="piano-icon" aria-hidden="true"><i></i><i></i><i></i></b></button>
 <div class="ledge"><div class="books"><button type="button" class="grp" id="grp01" data-i="0" aria-label="No.01 男装 与 创作者经济"><i style="flex-grow:8;height:87%;background:#ffc21f"></i><i style="flex-grow:8;height:84%;background:#fff"></i><i style="flex-grow:6;height:75%;background:#f6dfd0"></i><i style="flex-grow:11;height:89%;background:#ffe08a"></i><i style="flex-grow:8;height:79%;background:#ffc21f"><b style="background:#f6dfd0"></b></i><i style="flex-grow:11;height:90%;background:#fff"><b style="background:#ffe08a"></b></i><i style="flex-grow:11;height:93%;background:#ffe08a"></i><i style="flex-grow:9;height:70%;background:#211a20"></i><i style="flex-grow:5;height:71%;background:#ffc21f"><b style="background:#211a20"></b></i><i style="flex-grow:5;height:94%;background:#f6dfd0"></i><i style="flex-grow:9;height:96%;background:#ffe08a"><b style="background:#211a20"></b></i><i style="flex-grow:7;height:85%;background:#d9a400"><b style="background:#ffc21f"></b></i><i style="flex-grow:11;height:78%;background:#ffe08a"><b style="background:#f6dfd0"></b></i><i style="flex-grow:5;height:92%;background:#fff"><b style="background:#fff"></b></i></button><button type="button" class="grp" id="grp03" data-i="1" aria-label="No.03 运动服饰 与 &quot;换设计&quot;的局限"><i style="flex-grow:6;height:86%;background:#8fd9d2"><b style="background:#8fd9d2"></b></i><i style="flex-grow:5;height:82%;background:#1f8f8a"><b style="background:#f4683e"></b></i><i style="flex-grow:5;height:70%;background:#c9f0ea"></i><i style="flex-grow:6;height:76%;background:#8fd9d2"></i><i style="flex-grow:8;height:82%;background:#8fd9d2"></i><i style="flex-grow:8;height:72%;background:#c9f0ea"></i><i style="flex-grow:11;height:78%;background:#0f5f63"><b style="background:#f4683e"></b></i><i style="flex-grow:5;height:83%;background:#f4683e"></i><i style="flex-grow:6;height:77%;background:#8fd9d2"></i><i style="flex-grow:5;height:84%;background:#8fd9d2"></i><i style="flex-grow:11;height:87%;background:#0f5f63"><b style="background:#1f8f8a"></b></i><i style="flex-grow:11;height:94%;background:#0f5f63"><b style="background:#fff"></b></i><i style="flex-grow:5;height:82%;background:#c9f0ea"><b style="background:#0f5f63"></b></i><i style="flex-grow:7;height:95%;background:#8fd9d2"></i></button><button type="button" class="grp" id="grp04" data-i="2" aria-label="No.04 中国 与 &quot;市场入口&quot;的经济学"><i style="flex-grow:5;height:76%;background:#d9432f"><b style="background:#5a1a1c"></b></i><i style="flex-grow:11;height:88%;background:#e8513a"><b style="background:#fbe6d6"></b></i><i style="flex-grow:8;height:78%;background:#fbe6d6"><b style="background:#e8513a"></b></i><i style="flex-grow:7;height:82%;background:#9c2018"><b style="background:#d9432f"></b></i><i style="flex-grow:9;height:90%;background:#fbe6d6"><b style="background:#e8513a"></b></i><i style="flex-grow:7;height:89%;background:#9c2018"></i><i style="flex-grow:8;height:96%;background:#e8513a"></i><i style="flex-grow:8;height:75%;background:#5a1a1c"></i><i style="flex-grow:6;height:96%;background:#9c2018"></i><i style="flex-grow:6;height:75%;background:#fff"></i><i style="flex-grow:6;height:91%;background:#e8513a"></i><i style="flex-grow:9;height:72%;background:#8fb9d9"><b style="background:#d9432f"></b></i><i style="flex-grow:5;height:86%;background:#d9432f"></i><i style="flex-grow:11;height:92%;background:#fbe6d6"><b style="background:#8fb9d9"></b></i></button><button type="button" class="grp" id="grp05" data-i="3" aria-label="No.05 快时尚 与 向上走的代价"><i style="flex-grow:9;height:85%;background:#b9a4f2"><b style="background:#5a40aa"></b></i><i style="flex-grow:5;height:74%;background:#7d62cf"><b style="background:#d9ccff"></b></i><i style="flex-grow:9;height:89%;background:#7d62cf"><b style="background:#5a40aa"></b></i><i style="flex-grow:11;height:70%;background:#5a40aa"><b style="background:#ffdf6b"></b></i><i style="flex-grow:6;height:71%;background:#ffdf6b"><b style="background:#fff"></b></i><i style="flex-grow:9;height:88%;background:#fff"></i><i style="flex-grow:7;height:74%;background:#b9a4f2"></i><i style="flex-grow:11;height:93%;background:#fff"></i><i style="flex-grow:6;height:88%;background:#d9ccff"><b style="background:#b9a4f2"></b></i><i style="flex-grow:7;height:92%;background:#ffdf6b"><b style="background:#b9a4f2"></b></i><i style="flex-grow:9;height:90%;background:#b9a4f2"><b style="background:#b9a4f2"></b></i><i style="flex-grow:7;height:80%;background:#7d62cf"><b style="background:#b9a4f2"></b></i><i style="flex-grow:8;height:87%;background:#b9a4f2"><b style="background:#b9a4f2"></b></i><i style="flex-grow:11;height:92%;background:#7d62cf"><b style="background:#fff"></b></i></button><button type="button" class="grp" id="grp06" data-i="4" aria-label="No.06 营销 与 &quot;证明&quot;的溢价"><i style="flex-grow:7;height:72%;background:#ffa9bf"></i><i style="flex-grow:8;height:95%;background:#ffa9bf"><b style="background:#ffe27a"></b></i><i style="flex-grow:5;height:89%;background:#ffc4d2"></i><i style="flex-grow:9;height:70%;background:#ffe27a"></i><i style="flex-grow:5;height:90%;background:#ffa9bf"><b style="background:#7a2340"></b></i><i style="flex-grow:11;height:80%;background:#ffe27a"><b style="background:#c94f1c"></b></i><i style="flex-grow:9;height:84%;background:#c94f1c"><b style="background:#fff"></b></i><i style="flex-grow:5;height:86%;background:#ffc4d2"></i><i style="flex-grow:7;height:89%;background:#ffa9bf"><b style="background:#ffa9bf"></b></i><i style="flex-grow:11;height:73%;background:#f7803f"></i><i style="flex-grow:11;height:85%;background:#ffc4d2"><b style="background:#ffa9bf"></b></i><i style="flex-grow:7;height:74%;background:#7a2340"></i><i style="flex-grow:9;height:75%;background:#f7803f"></i></button><button type="button" class="grp" id="grp07" data-i="5" aria-label="No.07 美妆 与 犒赏的价格"><i style="flex-grow:7;height:91%;background:#6b1c37"></i><i style="flex-grow:6;height:80%;background:#fff0ea"><b style="background:#3b0d20"></b></i><i style="flex-grow:11;height:83%;background:#f8a9b4"></i><i style="flex-grow:6;height:76%;background:#ffdcdc"><b style="background:#a33a57"></b></i><i style="flex-grow:6;height:74%;background:#3b0d20"><b style="background:#3b0d20"></b></i><i style="flex-grow:5;height:92%;background:#ffdcdc"><b style="background:#3b0d20"></b></i><i style="flex-grow:6;height:73%;background:#ffdcdc"></i><i style="flex-grow:6;height:96%;background:#3b0d20"><b style="background:#eebd62"></b></i><i style="flex-grow:8;height:91%;background:#a33a57"><b style="background:#ffdcdc"></b></i><i style="flex-grow:9;height:84%;background:#ffdcdc"><b style="background:#ffdcdc"></b></i><i style="flex-grow:7;height:89%;background:#6b1c37"><b style="background:#eebd62"></b></i><i style="flex-grow:9;height:81%;background:#3b0d20"><b style="background:#ffdcdc"></b></i><i style="flex-grow:5;height:90%;background:#a33a57"><b style="background:#fff0ea"></b></i></button></div><div class="slab"></div></div>
 </div>
@@ -711,7 +726,7 @@ figcaption{font-size:14px;line-height:1.75;color:var(--soft);margin-top:18px}
 <footer class="fin"><a class="home-l" href="#shelf">六本都读完了 · 回到书架</a></footer></section>
 </main>
 <footer class="colophon"><p>Think Again.</p><p><b>THINK BEYOND 洞见</b></p><p>商业洞察 合刊 · 第一卷。内容取自《商业洞察 合刊 第一卷》(2026 年 10 月 28 日 – 11 月 12 日)的中文版本,图表依原表数据重绘。每个数字的来源与抓取日期见各篇文末的资料来源清单。</p></footer>
-<audio id="piano" src="between-pages.mp3" loop preload="none"></audio>
+<audio id="piano" src="between-pages.mp3" preload="none"></audio>
 <div id="piano-status" role="status"></div>
 <script>
 {
@@ -723,45 +738,76 @@ const info=issues.map(s=>({id:s.id,cat:s.querySelector('.topnav span').textConte
 let cur=-1, touching=false, timer=0, ticking=false, pressed=null, moved=false;
 
 
-/* One player for the shelf and every report. Only a user gesture starts audio. */
-const player=$('piano'), turntable=$('turntable'), statusLine=$('piano-status');
-const readingButtons=issues.map(issue=>{
-  const b=turntable.cloneNode(true);
+/* One shared playlist for the shelf and every report. */
+const player=$('piano'), turntable=$('turntable'), shuffle=$('shuffle'), statusLine=$('piano-status');
+const tracks=[
+  {title:'书页之间',src:'between-pages.mp3'},
+  {title:'窗边的光',src:'window.mp3'},
+  {title:'雨落西雅图',src:'rain.mp3'},
+  {title:'页边小记',src:'margins.mp3'}
+];
+let current=tracks[0], remaining=tracks.slice(), attempt=0, noticeTimer;
+const controls=[turntable], shuffles=[shuffle];
+for(const issue of issues){
+  const b=turntable.cloneNode(true), s=shuffle.cloneNode(true);
   b.removeAttribute('id');
+  s.removeAttribute('id');
   b.className='reading-player piano-toggle';
-  b.hidden=true;
-  issue.querySelector('.topnav').append(b);
-  return b;
-});
-const controls=[turntable,...readingButtons];
-let attempt=0, noticeTimer;
+  b.hidden=s.hidden=true;
+  issue.querySelector('.topnav').append(s,b);
+  controls.push(b);
+  shuffles.push(s);
+}
 function showPlayer(state){
   const action={loading:'取消加载',playing:'暂停',paused:'继续播放',error:'重新播放'}[state];
   for(const b of controls){
     b.dataset.state=state;
     b.hidden=false;
-    b.title=action+'钢琴曲《书页之间》';
+    b.title=action+'钢琴曲《'+current.title+'》';
     b.setAttribute('aria-label',b.title);
   }
+  for(const b of shuffles) b.hidden=false;
+}
+function notice(text,ms=2000){
+  clearTimeout(noticeTimer);
+  statusLine.textContent=text;
+  noticeTimer=setTimeout(()=>statusLine.textContent='',ms);
 }
 function pianoError(){
   showPlayer('error');
-  statusLine.textContent='钢琴曲加载失败，点击重试';
-  clearTimeout(noticeTimer);
-  noticeTimer=setTimeout(()=>statusLine.textContent='',4000);
+  notice('加载失败，请重试或随机换一首',4000);
 }
-function togglePiano(){
+function playCurrent(){
   const id=++attempt;
-  statusLine.textContent='';
-  if(!player.paused){player.pause();showPlayer('paused');return}
+  remaining=remaining.filter(t=>t!==current);
   if(player.error) player.load();
   showPlayer('loading');
-  player.play().catch(()=>{if(id===attempt) pianoError()});
+  player.play().then(()=>{
+    if(id===attempt&&!player.paused) notice('♫  '+current.title);
+  }).catch(()=>{if(id===attempt) pianoError()});
+}
+function nextPiano(){
+  // Draw without replacement. At the round boundary exclude the last track only for the first draw.
+  if(!remaining.length) remaining=tracks.slice();
+  const choices=remaining.filter(t=>t!==current);
+  current=choices[Math.floor(Math.random()*choices.length)];
+  statusLine.textContent='';
+  player.src=current.src;
+  playCurrent();
+}
+function togglePiano(){
+  statusLine.textContent='';
+  if(player.paused){playCurrent();return}
+  ++attempt;
+  player.pause();
+  showPlayer('paused');
 }
 for(const b of controls) b.addEventListener('click',togglePiano);
+for(const b of shuffles) b.addEventListener('click',nextPiano);
+player.addEventListener('ended',()=>{if(player.ended) nextPiano()});
 player.addEventListener('playing',()=>{if(!player.paused) showPlayer('playing')});
 player.addEventListener('waiting',()=>{if(!player.paused) showPlayer('loading')});
-player.addEventListener('pause',()=>{if(player.paused&&!player.error) showPlayer('paused')});
+player.addEventListener('pause',()=>{if(player.paused&&!player.error&&!player.ended) showPlayer('paused')});
 player.addEventListener('error',()=>{if(attempt&&player.error) pianoError()});
 
 /* ---- cover row: a native scroller holding three copies, so it never runs out ---- */
