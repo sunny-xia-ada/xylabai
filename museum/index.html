@@ -2,10 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>电子博物馆</title>
+<title>多伦多博物馆 · XYLab Museum</title>
 <meta name="claude:search" content="A pocket museum guide for phones. Search for a museum, open its own page, follow a suggested route from room to room, and at each work read or listen to a commentary in Chinese and English side by side. It holds two Toronto museums, the AGO and the ROM: one looks like curved timber and daylight, the other like dark angular metal. Also called an audio guide or museum tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Jost:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101417);--ink:light-dark(#14181b,#eef1f3);--soft:light-dark(#5a656d,#a5b0b8);--line:light-dark(#d9dfe3,#2c353b);--field:light-dark(#e9eef1,#1b2227);--acc:light-dark(#1d5c86,#8cc4ea);--onacc:light-dark(#fff,#0d1a24);--en:Jost,"Helvetica Neue",Arial,sans-serif;--zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--show:var(--zh)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -150,15 +149,66 @@ body[data-m=rom] .look{clip-path:polygon(0 0,100% 8px,calc(100% - 12px) 100%,0 c
  .duo p[lang=en]{border-left:0;padding-left:0}
  .work .hear{max-width:460px}
 }
+body[data-m]{--bg:#faf9f6;--ink:#25251f;--soft:#686861;--line:#dcdad1;--field:#efede6;--acc:#83442d;--onacc:white;--en:"Helvetica Neue",Arial,sans-serif;--show:"Songti SC","Noto Serif CJK SC",serif;color-scheme:light}
+body[data-m=rom]{--acc:#245052;--field:#eaf0ed}
+#home{max-width:1340px}
+.mast,.intro,.brand,.tile .cap,.guide{display:flex;align-items:center}
+.mast,.intro,.tile .cap{justify-content:space-between}
+.mast{padding:24px 0;border-bottom:1px solid var(--line);font:12px var(--en);letter-spacing:.12em}
+.brand{gap:11px;font-size:18px;font-weight:600;letter-spacing:-.03em}
+.brand svg{width:32px;height:32px}
+.guide{gap:9px;font-size:13px;letter-spacing:.05em}
+.intro{align-items:flex-end;margin:clamp(38px,6vh,80px) 0 32px}
+#home h1{font:normal clamp(68px,8vw,120px)/.94 "Times New Roman",serif;letter-spacing:-.058em;padding:0}
+#home h1 em{color:#a54b30;font-weight:400}
+#home .find{margin:0;position:relative;width:295px}
+.find svg{position:absolute;top:13px;left:0}
+#q{font-size:16px;font-weight:400;border:0;border-bottom:1px solid #99988e;height:46px;padding:0 6px 0 32px}
+.tiles{grid-template-columns:1fr 1fr;gap:3vw;margin:0}
+.tile{background:transparent;color:inherit;clip-path:none;border-radius:0;overflow:visible}
+.tile .ph{height:auto;min-height:0;aspect-ratio:1.48;position:relative;overflow:hidden;border-radius:3px;background:none}
+.ph:before{content:'';position:absolute;inset:0;background:center/cover url(img/galleria.jpg);transition:transform .7s}
+.t-rom .ph:before{background-image:url(img/gordo.jpg);background-position:65% 40%}
+.tile:hover .ph:before{transform:scale(1.045)}
+.tile .cap{padding:19px 0 0;display:grid;grid-template-columns:1fr auto;gap:3px 8px}
+.tile b{font:600 clamp(20px,2vw,30px)/1.4 var(--show)}
+.tile [lang=en]{font:15px/1.4 var(--en);color:var(--soft);grid-column:1}
+.tile .cap:after{content:'↗';grid-column:2;grid-row:1/3;font:24px/42px Arial;text-align:center;width:42px;border-radius:50%;border:1px solid #b7b5ad}
+.tile:hover .cap:after{background:var(--ink);color:white}
+.tile:after{display:block;content:'6 件展品　·　精简 40 分钟　/　完整 90 分钟';font-size:12px;color:var(--soft);margin-top:13px}
+#credits{border-top:1px solid var(--line);padding-top:20px;font-size:12px}
+#credits summary{cursor:pointer;margin-top:9px}
+#view .ribs{display:none}
+#view .hero img,#view .facts,#view .pic,#view .look,#view .num,#view button{clip-path:none;border-radius:0}
+#view .hero img{height:min(43svh,440px)}
+#view .name h1,#view .work h1{color:var(--ink);font-weight:600;font-size:clamp(29px,6vw,48px)}
+#view .facts{padding-block:28px}
+#view .now{font-size:30px}
+#view .num{border-radius:50%}
+#view button{border-width:1px;border-radius:24px}
+#plan{max-width:570px;margin:auto}
+#bar{border-bottom:1px solid var(--line)}
+.jump{display:inline-block;background:none;padding:0 0 3px;border:0;margin-top:18px;border-bottom:1px solid;font-size:15px;text-decoration:none;color:var(--acc)}
+@media(max-width:720px){
+.mast{padding:16px 0}.brand{font-size:16px}.guide{font-size:12px}
+.intro{display:block;margin:26px 0 22px}
+#home .find{margin-top:14px;width:100%}
+.tiles{grid-template-columns:1fr;gap:32px}
+.tile .ph{aspect-ratio:1.72}.tile .cap{padding-top:12px}
+.tile [lang=en]{font-size:13px}.tile:after{margin-top:7px}
+#view .hero img{height:31svh}
+}
+@media(prefers-reduced-motion:reduce){.tile:hover .ph:before{transform:none}}
 </style>
 </head>
 <body data-m="home">
 <header id="bar" hidden><button id="back" type="button">返回</button><span id="where" class="small"></span></header>
 <main id="app">
  <div id="home" class="wrap">
-  <h1>电子博物馆</h1>
-  <label class="find" for="q">你要去哪座博物馆？</label>
-  <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="搜名字，比如 AGO、皇家安大略">
+  <header class="mast"><span class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 30V15a14 14 0 0 1 28 0v15M7 30V15a9 9 0 0 1 18 0v15M12 30V15a4 4 0 0 1 8 0v15"/></svg>XYLab Museum</span><span class="guide"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 17v-5a10 10 0 0 1 20 0v5M2 13h5v8H4l-2-2zM22 13h-5v8h3l2-2z"/></svg>中英语音导览</span></header>
+  <div class="intro"><h1 lang="en" aria-label="多伦多博物馆 Toronto">Toronto<em>.</em></h1>
+  <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+  <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜索博物馆" placeholder="搜索博物馆 · AGO / ROM"></label></div>
   <p id="none" role="status" hidden></p>
   <div class="tiles" id="tiles">
    <a class="tile t-ago" href="#ago" data-id="ago"><div class="ph" role="img" aria-label="AGO 的木结构长廊"></div><div class="cap"><b>安大略美术馆</b><span lang="en">Art Gallery of Ontario (AGO)</span></div></a>
@@ -166,7 +216,7 @@ body[data-m=rom] .look{clip-path:polygon(0 0,100% 8px,calc(100% - 12px) 100%,0 c
   </div>
   <footer class="small" id="credits">
    <p>个人做的非官方导览，和两座博物馆没有关系。<span lang="en">An unofficial personal guide, not affiliated with either museum.</span></p>
-   <p><b>图片来自 <span lang="en">Wikimedia Commons</span>，有裁切和缩小</b></p>
+   <details><summary>图片来源与授权</summary><p><b>图片来自 <span lang="en">Wikimedia Commons</span>，有裁切和缩小</b></p>
    <ul>
     <li>意大利长廊：bobistraveling，<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
     <li>巴洛龙“戈多”：KristyVan，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
@@ -174,7 +224,7 @@ body[data-m=rom] .look{clip-path:polygon(0 0,100% 8px,calc(100% - 12px) 100%,0 c
     <li>弥勒佛会图、彩棺：Daderot，<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
     <li>《沙图的塞纳河》：雷诺阿，公有领域</li>
    </ul>
-  </footer>
+  </details></footer>
  </div>
  <div id="view" hidden></div>
 </main>
@@ -185,5 +235,15 @@ body[data-m=rom] .look{clip-path:polygon(0 0,100% 8px,calc(100% - 12px) 100%,0 c
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
 <script src="app.js"></script>
-</body>
+<script>
+const addRouteLink=()=>{
+ const name=document.querySelector('#view .name'), routes=document.querySelector('#p-all');
+ if(!name||!routes||name.querySelector('.jump'))return;
+ const button=document.createElement('button');
+ button.className='jump';button.textContent='选择参观路线 ↓';
+ button.onclick=()=>{routes.closest('section').scrollIntoView();routes.focus({preventScroll:true})};
+ name.append(button);
+};
+addRouteLink();addEventListener('hashchange',addRouteLink);
+</script></body>
 </html>
