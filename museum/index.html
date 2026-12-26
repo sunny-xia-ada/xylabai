@@ -448,16 +448,20 @@ body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
  #scene .sea{aspect-ratio:1.38}
  body[data-page=piece] .artStage{height:43svh}
 }
-.photoActions{display:flex;gap:8px;position:relative;align-items:center}
-#view .artStage .photoActions .inspect:first-child{background:#142031aa;color:white;padding:0 12px}
 #sitePhoto{border:0;background:#fbf9f2;color:#232e3b;padding:10px 10px 14px;border-radius:14px;max-width:92vw;max-height:94svh;text-align:center;font:14px/1.6 var(--zh)}
 #sitePhoto::backdrop{background:#10141aea}
-#sitePhoto img{height:min(72svh,122vw);width:auto;margin:auto;object-fit:contain;border-radius:6px}
+#sitePhoto img{height:min(64svh,124vw);width:auto;margin:auto;object-fit:contain;border-radius:6px}
 #sitePhoto p{margin:10px 0 4px}
 #sitePhoto a{font-size:12px;color:#465462}
 #sitePhoto [role=status]{max-width:300px;padding:60px 22px}
-#view #sitePhoto button{position:absolute;top:16px;right:16px;height:44px;width:44px;background:#fff;color:#222;font-size:24px;border:0}
-@media(max-width:480px){#view .artStage:has(.photoActions){flex-wrap:wrap;align-content:flex-end;gap:10px}#view .photoActions{margin-left:auto}#view .photoActions .inspect{padding:0 12px;font-size:13px}}
+#sitePhoto{width:min(92vw,450px)}
+#sitePhoto .photoSwitch{display:flex;justify-content:center;padding-right:30px;gap:14px;margin-bottom:10px}
+#view #sitePhoto .photoSwitch button{background:none;border:0;border-radius:0;min-height:44px;color:#616975;font:14px var(--zh)}
+#view #sitePhoto .photoSwitch button[aria-pressed=true]{color:#202c3b;box-shadow:inset 0 -1px currentColor}
+#sitePhoto .heightPanel{height:calc(min(64svh,124vw) + 81px);display:grid;align-content:center}
+body[data-page=piece] #view #sitePhoto .heightPanel .pic{max-width:100%;box-shadow:none;width:100%;padding:0}
+#view #sitePhoto .heightPanel svg{width:100%;padding:0}
+#view #sitePhoto form button{position:absolute;top:10px;right:10px;height:44px;width:44px;background:#fff;color:#222;font-size:24px;border:0}
 </style>
 </head>
 <body data-m="home">
@@ -495,7 +499,7 @@ body[data-page=piece] #view #artDialog img{width:auto;max-height:78svh}
 </div>
 <audio id="au" preload="none"></audio>
 <script src="guide.js"></script>
-<script src="app.js?v=photo5"></script>
+<script src="app.js?v=photo6"></script>
 <script>
 document.getElementById('about').onclick=()=>document.getElementById('sources').showModal();
 {
